@@ -1,0 +1,12 @@
+{% if award %}
+<aside class="panel discovery" id="award" role="status">
+  <img class="portrait" width="88" height="88" src="{{ url_for('static', filename='creatures/'+award.creature.portrait) }}" alt="{{ award.creature.alt }}">
+  <div>
+    <strong>{% if award.count > 1 %}{{ award.count }} new discoveries · Levels {{ award.first }}–{{ award.last }}{% else %}New discovery · Level {{ award.last }}{% endif %}</strong>
+    <div>{{ award.creature.name }}{{ ' · Fiction' if award.last > 900 }}</div>
+    {% if exercise and award.xp %}<div>Exercise {{ exercise.identifier }} added {{ award.xp }} XP and took you to level {{ award.last }}.</div>{% endif %}
+    <a href="{{ url_for('statistics.index', discoveries=award.first, through=award.last, _anchor='learning-path') }}">View in collection</a>
+  </div>
+  <button type="button" class="link" id="dismiss-award">Dismiss</button>
+</aside>
+{% endif %}

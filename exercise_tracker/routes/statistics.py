@@ -2,10 +2,13 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from flask import Blueprint, current_app, render_template
+from flask import Blueprint, abort, jsonify, current_app, flash, render_template
 from sqlalchemy import case, func
 
 from .. import db
+from ..levels.planning import plan
+from ..levels.views import settings
+from ..levels import collection, research, schema
 from ..models import Book, Chapter, Exercise, Subject
 
 
@@ -65,6 +68,38 @@ def build_heatmap(activity_counts, today):
     return days, month_labels, start
 
 
+def build_learning_curve(rows, today, local_timezone):
+    """Reconstruct daily totals from exercises still in the library."""
+    def local_day(timestamp):
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(tzinfo=timezone.utc)
+        return timestamp.astimezone(local_timezone).date()
+
+    additions = Counter()
+    completions = Counter()
+    undated = Counter()
+    for created_at, solved, solved_at in rows:
+        added = min(local_day(created_at), today)
+        if solved and solved_at:
+            completed = min(local_day(solved_at), today)
+            completions[completed] += 1
+            added = min(added, completed)
+        elif solved:
+            # Legacy solves count toward progress but not dated streaks.
+            undated[added] += 1
+        additions[added] += 1
+
+    points = []
+    total = solved = 0
+    day = min(additions, default=today)
+    while additions and day <= today:
+        total += additions[day]
+        solved += completions[day] + undated[day]
+        points.append({"date": day.isoformat(), "total": total, "solved": solved})
+        day += timedelta(days=1)
+    return points, completions
+
+
 def progress_rows(group_columns, query):
     rows = []
     for row in query.all():
@@ -84,20 +119,21 @@ def progress_rows(group_columns, query):
 def index():
     local_timezone = ZoneInfo(current_app.config.get("TIMEZONE", "UTC"))
     today = datetime.now(local_timezone).date()
-    solved_dates = [
-        (solved_at if solved_at.tzinfo else solved_at.replace(tzinfo=timezone.utc))
-        .astimezone(local_timezone).date()
-        for (solved_at,) in
-        db.session.query(Exercise.solved_at)
-        .filter(Exercise.solved.is_(True), Exercise.solved_at.is_not(None))
-        .all()
-    ]
-    activity_counts = Counter(solved_dates)
+    config = settings()
+    path = plan(config, today, local_timezone)
+    if config.goal and config.goal <= path["level"] and config.celebrated != config.goal:
+        result = db.session.execute(schema.settings.update().where(
+            schema.settings.c.celebrated.is_(None), schema.settings.c.goal == config.goal
+        ).values(celebrated=config.goal))
+        db.session.commit()
+        if result.rowcount:
+            flash(f"Goal reached! Level {config.goal} complete. Choose your next target.", "success")
+    curve, activity_counts = build_learning_curve(path["count_rows"], today, local_timezone)
     heatmap_days, month_labels, heatmap_start = build_heatmap(activity_counts, today)
     current_streak, longest_streak = calculate_streaks(activity_counts, today)
 
-    total = Exercise.query.count()
-    solved = Exercise.query.filter(Exercise.solved.is_(True)).count()
+    total = curve[-1]["total"] if curve else 0
+    solved = curve[-1]["solved"] if curve else 0
     subject_progress = progress_rows(
         ("id", "name"),
         db.session.query(
@@ -130,6 +166,9 @@ def index():
 
     return render_template(
         "statistics/index.html",
+        path=path, guide=collection.guide(path), award=collection.announcement(),
+        comparisons=research.results(),
+        curve=curve,
         total=total,
         solved=solved,
         percentage=(solved / total * 100) if total else 0,
@@ -151,3 +190,16 @@ def index():
         subjects=subject_progress,
         books=book_progress,
     )
+
+
+@bp.get("/creatures/<int:n>")
+def portrait(n):
+    if not 1 <= n <= len(collection.catalog()):
+        abort(404)
+    return jsonify(collection.creature(n))
+
+
+@bp.get("/creatures")
+def gallery():
+    return jsonify([{key: item[key] for key in ("level", "name", "thumb", "alt")}
+                    for item in collection.catalog()])

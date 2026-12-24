@@ -1,0 +1,86 @@
+{% macro link(url, label) -%}
+<a href="{{ url }}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">{{ label }} ↗</a>
+{%- endmacro %}
+
+{% macro maths(c) %}
+<div id="related" class="research">
+  <div class="path-head">
+    <strong id="related-title">Compare with others</strong>
+    <button class="link" type="button" id="browse">Browse questions</button>
+  </div>
+  <select id="question" aria-label="Published maths question" hidden>
+    {% for id, item in c['items'].items() %}<option value="{{ id }}">{{ id }} · {{ item.title }}</option>{% endfor %}
+  </select>
+  <p id="unmatched" hidden>No matching question for this topic. Browse three published maths questions.</p>
+  {% for id, item in c['items'].items() %}
+  <section data-question="{{ id }}" hidden>
+    <small>Advanced maths students · TIMSS Advanced 2015 · {{ id }}</small>
+    <p><strong>{{ item.title }}</strong> · {{ item.prompt }}</p>
+    <div class="rate"><span>Norway</span><span class="bar"><i style="width:{{ item.norway }}%"></i></span><b>{{ item.norway }}%</b></div>
+    <div class="rate"><span>International average</span><span class="bar"><i style="width:{{ item.international }}%"></i></span><b>{{ item.international }}%</b></div>
+    {% set attempts = c.maths[id] %}
+    {% if attempts.first %}<p>Your first attempt · {{ 'correct' if attempts.first.score else 'incorrect' }}, self-reported</p>{% endif %}
+    <div class="question-links">
+      {{ link(c.report.url ~ '#page=' ~ item.question, 'Try the published question') }}
+      <details><summary>View sources</summary>
+        <p>{{ c.report.publisher }} · TIMSS Advanced 2015 · {{ id }} · {{ c.report.metric }}</p>
+        {{ link(c.report.url ~ '#page=' ~ item.page, 'Scoring and table · p. ' ~ item.page) }} ·
+        {{ link(c.report.university ~ '#page=' ~ item.page, 'University copy') }}
+      </details>
+    </div>
+    <small>Cover the explanation until you’ve tried the question. Both bars show credit on a 0–100% scale.</small>
+    <details class="result-entry">
+      <summary>{{ 'Manage results' if attempts else 'Record a result · unattempted' }}</summary>
+      <p>Only record the original TIMSS item. Check the published guidance first. {{ 'A correct answer needs an acceptable justification.' if id == 'MA33214' }}</p>
+      {% for mode, label in c.modes.items() %}
+      {% set row = attempts.get(mode) %}
+      <form method="post" action="{{ url_for('levels.assessment') }}" class="result-form">
+        <input type="hidden" name="item" value="{{ id }}"><input type="hidden" name="mode" value="{{ mode }}">
+        <label>{{ label }} {{ row.day if row }}
+          <select name="score" required>
+            <option value="">Unattempted</option>
+            {% for score, text in [(1, 'Correct'), (0, 'Incorrect')] %}<option value="{{ score }}" {{ 'selected' if row and row.score == score }}>{{ text }}</option>{% endfor %}
+          </select>
+        </label>
+        <button class="button small secondary">{{ 'Correct entry' if row else 'Save' }}</button>
+        {% if row %}<input type="hidden" name="id" value="{{ row.id }}"><button name="delete" formnovalidate class="link danger">Delete</button>{% endif %}
+      </form>
+      {% endfor %}
+    </details>
+  </section>
+  {% endfor %}
+  {% if c.count > 1 %}
+  <p>First unaided attempts · {{ c.correct }} correct on {{ c.count }} items. Summing published credit rates for these same items gives {{ "%.2f"|format(c.norway) }} for Norway and {{ "%.2f"|format(c.international) }} internationally. This small set gives no population rank.</p>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro score_form(assessment, mode, row=none) %}
+<form method="post" action="{{ url_for('levels.assessment') }}" class="result-form">
+  <input type="hidden" name="item" value="{{ assessment }}"><input type="hidden" name="mode" value="{{ mode }}">
+  <label>{{ 'First result' if mode == 'first' else 'Retry' }} {{ row.day if row }} · out of 11
+    <input type="number" min="0" max="11" step="1" name="score" required value="{{ row.score if row else '' }}">
+  </label>
+  <button class="button secondary small">{{ 'Correct entry' if row else 'Save result' }}</button>
+  {% if row %}<input type="hidden" name="id" value="{{ row.id }}"><button class="link danger" name="delete" formnovalidate>Delete</button>{% endif %}
+</form>
+{% endmacro %}
+
+{% macro adults(c) %}
+{% set study = c.science %}
+<details class="path-settings" id="adult" {{ 'open' if request.args.get('result') == study.assessment }}>
+  <summary>Compare with adults · General science · U.S. mean {{ study.mean }}/11</summary>
+  <p>{{ study.publisher }} surveyed {{ "{:,}".format(study.sample) }} {{ study.population }} on {{ study.study }}. Mean {{ study.mean }}/11 · median {{ study.median }}/11.</p>
+  <p>{{ link(study.quiz, 'Take the official quiz') }} · {{ link(study.url, 'View study') }}</p>
+  <p>Enter your first score now or later. This compares general science quiz scores only. Results stay in this tracker and earn no XP.</p>
+  {% if c.first %}
+  {% set delta = c.first.score - study.mean %}
+  <strong>Your first result · {{ c.first.score }}/11 · {{ "%.1f"|format(delta|abs) }} questions {{ 'above' if delta > 0 else 'below' }} the U.S. adult mean</strong>
+  {% endif %}
+  {{ score_form(study.assessment, 'first', c.first) }}
+  <details><summary>Separate retries</summary>
+  {% if c.first %}{{ score_form(study.assessment, 'retry') }}{% endif %}
+  {% for row in c.adult if row.mode == 'retry' %}{{ score_form(study.assessment, 'retry', row) }}{% endfor %}
+  </details>
+</details>
+{% endmacro %}

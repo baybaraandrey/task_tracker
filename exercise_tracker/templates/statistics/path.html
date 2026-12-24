@@ -1,0 +1,149 @@
+{% import "statistics/comparisons.html" as research %}
+{% set p = path %}
+<section id="learning-path" class="panel path" aria-label="Learning path">
+  <div class="path-grid">
+    <div>
+      <div class="path-head">
+        <h2>Level {{ p.level }} <small>· {{ "{:,}".format(p.xp) }} XP</small></h2>
+        <button class="link" id="zoom" type="button">Overview</button>
+      </div>
+      {% if p.level < 1000 %}
+      <progress max="1" value="{{ p.position-p.level }}" aria-label="Progress to next level"></progress>
+      <div class="path-head muted"><span>{{ p.next_gap }} XP to level {{ p.next_level }}</span><span>{{ p.xp - p.chart.levels[p.level-1].xp }} / {{ p.chart.levels[p.level].xp - p.chart.levels[p.level-1].xp }} XP · {{ "%.1f"|format((p.position-p.level)*100) }}%</span></div>
+      {% else %}<p>Path complete · Additional XP still counts.</p>{% endif %}
+      <div class="path-plot" id="plot">
+        <span id="high"></span><span id="low"></span>
+        <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <path id="future"></path><path id="earned"></path>
+        </svg>
+        <span class="path-dot" id="here"><b>You are here</b></span>
+        <span class="path-dot" id="target-dot"><b></b></span>
+        <span class="path-dot" id="inspecting"></span>
+      </div>
+      <div class="path-axis muted"><span id="min-x"></span><span>Weighted XP</span><span id="max-x"></span></div>
+      <div class="inspect-controls">
+        <label>Level <input id="level" type="number" min="1" max="1000" step="1" value="{{ p.target }}"></label>
+        <input type="range" min="1" max="1000" value="{{ p.target }}" aria-label="Inspect level" id="level-range">
+        <button type="button" class="link" id="current">Current</button>
+      </div>
+      <p id="level-preview" hidden role="status"></p>
+      {% if guide %}{% include "statistics/collection.html" %}{% endif %}
+      <div class="path-last">
+        {% if p.last %}<strong>Last solve +{{ p.last.xp }} XP</strong> · {{ p.chapters[p.last.chapter_id].book }} · <a href="{{ url_for('exercises.detail', exercise_id=p.last.id) }}">{{ p.last.identifier }}</a>
+        <details><summary>×{{ p.last.xp/10 }} · {{ p.last.source }}</summary>{{ p.last.reason }}</details>
+        {% else %}No dated solves yet.{% endif %}
+      </div>
+      {{ research.maths(comparisons) }}
+    </div>
+    <div class="path-detail">
+      <div class="path-head">
+        <span class="eyebrow" id="target-kind">Next target</span>
+        <form method="post" action="{{ url_for('levels.preferences') }}"><button class="link" id="pin" name="goal" value="{{ p.target }}">Pin goal</button></form>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="level-title">Level {{ p.target }}</h3>
+        <p id="forecast"></p>
+        <p id="timing" class="muted"></p>
+      </div>
+      <div id="lesson">
+        <strong id="objective-label"></strong>
+        <p id="objective"></p>
+        <strong id="use-title"></strong>
+        <p id="challenge"></p>
+      </div>
+      <div id="actions">
+        {% if p.route %}
+        <a class="button" href="{{ url_for('exercises.detail', exercise_id=p.route[0].id) }}">Continue with {{ p.route[0].identifier }} · +{{ p.route[0].xp }} XP</a>
+        {% else %}<span>No exercises left here. Broaden your route or add exercises.</span>{% endif %}
+        <button type="button" class="link" id="try" aria-controls="worked" aria-expanded="false">Try the challenge</button>
+      </div>
+      <section id="field-note" aria-label="Selected creature" aria-live="polite"></section>
+      <div id="worked" hidden>
+        <p id="use"></p>
+        <details><summary>Hint</summary><p id="hint"></p></details>
+        <details><summary>Check your answer</summary><p id="answer"></p><p id="error"></p></details>
+        <details id="math-check"><summary>Why does only one tangent exist?</summary><p id="reasoning"></p></details>
+      </div>
+      <div id="work">
+        <details id="counted"><summary>Already counted</summary><div></div></details>
+        <details id="pending"><summary>Next exercises</summary><div></div></details>
+        <details><summary>Evidence, assumptions and lesson</summary>
+          <p id="evidence"></p><p id="scenario"></p>
+          <p>Planned days assume evenly distributed work. The observed range uses eight complete weeks including pauses.</p>
+          <a id="edit-lesson" href="">Edit this lesson</a>
+        </details>
+      </div>
+    </div>
+  </div>
+  <div class="path-head goals">
+    <div>
+      {% if p.goal %}<form class="inline" method="post" action="{{ url_for('levels.preferences') }}">
+        <button type="button" class="link" data-level="{{ p.goal }}">Pinned L{{ p.goal }} {{ '· reached' if p.goal <= p.level else '· beyond route' if p.goal > p.possible }}</button>
+        <button class="link" name="goal" value="">Unpin</button>
+      </form>{% endif %}
+      {% if p.level < 1000 %}<button type="button" class="link" data-level="{{ p.next_level }}">Next · L{{ p.next_level }}</button>{% endif %}
+      <button type="button" class="link" id="stretch"></button>
+    </div>
+    <span class="muted">Route reaches L{{ p.possible }} · Library L{{ p.maximum }}</span>
+  </div>
+  {{ research.adults(comparisons) }}
+  <details class="path-settings">
+    <summary>Interests · {{ p.interests[p.interest] }}</summary>
+    <form method="post" action="{{ url_for('levels.interest') }}" class="result-form">
+      <label>Practice context<select name="interest">
+        {% for key, label in p.interests.items() %}<option value="{{ key }}" {{ 'selected' if p.interest == key }}>{{ label }}</option>{% endfor %}
+      </select></label>
+      <button class="button secondary small">Save interest</button>
+    </form>
+  </details>
+  <details class="path-settings">
+    <summary>Route &amp; pace · {{ p.label }} · {{ p.pace }}/week</summary>
+    <form method="post" action="{{ url_for('levels.preferences') }}" class="plan-form">
+      <label>Focus<select name="scope" id="scope">
+        {% if p.scope == 'removed' %}<option disabled selected>Choose another route</option>{% endif %}
+        <option value="mixed" {{ 'selected' if ',' in p.scope }}>Mix selected subjects</option>
+        {% for key, name in p.choices.items() %}<option value="{{ key }}" {{ 'selected' if key == p.scope }}>{{ name }}</option>{% endfor %}
+      </select></label>
+      <label>Solves per week<input type="number" name="pace" min="1" max="1000" required value="{{ p.pace }}"></label>
+      <button class="button secondary small">Save plan</button>
+      <div id="mix" hidden>{% for key, name in p.choices.items() if key.startswith('subject:') %}
+        <label><input type="checkbox" name="subjects" value="{{ key }}" {{ 'checked' if key in p.scope.split(',') }}>{{ name }}</label>
+      {% endfor %}</div>
+    </form>
+    <p>{{ p.available }} unsolved. Pace previews use the saved route until you save changes.</p>
+    {% for r in p.route %}
+    <details><summary><a href="{{ url_for('exercises.detail', exercise_id=r.id) }}">{{ r.identifier }}</a> · {{ p.chapters[r.chapter_id].label }} · +{{ r.xp }} XP</summary>
+    ×{{ r.xp/10 }} · {{ r.source }} · {{ r.reason }}</details>{% endfor %}
+  </details>
+  <details class="path-settings">
+    <summary>Level history and 12-week scenario</summary>
+    <p id="time-summary"></p>
+    <svg id="time-plot" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+      <path id="recorded"></path><path id="planned"></path><path id="today-mark"></path>
+    </svg>
+    <p id="time-axis" class="path-head muted"></p>
+    <p class="muted">Solid steps show recorded end-of-day levels. The dashed scenario starts today and adds planned work at each week’s end. Undated opening credit {{ p.chart.timeline.opening }} XP. Reversals and revaluations are recorded from migration onward.</p>
+  </details>
+  <details class="path-settings">
+    <summary>How this works · <a href="{{ url_for('levels.weights') }}">Effort estimates</a></summary>
+    <p>One self-reported solve earns 10 × effort in XP. Unchecking reverses the award. A recheck restores it once. Practice doesn’t establish correctness, independence or professional skill.</p>
+    <p>Practice v1 · Level L starts at round(99,900 × ((L − 1) / 999)¹·²) XP. Solid shows earned progress. Dashes show future thresholds, not elapsed time. Inspect levels with the plot, arrows or number field.</p>
+    <p>Targets use the shortest prefix of the selected route, favoring practiced prerequisites and your last section. Estimates assume the planned pace. The observed scenario uses the middle half of weekly counts from {{ p.sample.start }} to {{ p.sample.end }}, including zero weeks. Counts by week, newest first: {{ p.sample.weeks|join(', ') }}.</p>
+    <p>Exercise counts reconstruct today’s library from creation dates and current solves. Prior reversals and deleted items cannot be reconstructed there. Undated solves count as opening credit and are excluded from pace and streaks.</p>
+    <a href="{{ url_for('levels.revalue') }}">Award log and revaluation</a>
+  </details>
+  <details class="path-settings">
+    <summary>Your pace · {{ p.sample.recent }} vs {{ p.sample.prior }} solves/week · {{ "%+.2f"|format(p.sample.recent-p.sample.prior) }} · {{ 'Peer average unavailable' if p.error else 'Peer mean ' ~ p.benchmark.mean }}</summary>
+    <p>Personal history · {{ p.label }} · Last 28 complete days ({{ p.template.start }} to {{ p.template.end }}) vs the preceding 28. Distinct currently solved exercises per week, including inactive weeks. Planned pace {{ p.pace }}/week. {{ "Insufficient recent activity for an observed forecast." if not p.sample.rates }}</p>
+    {% if p.error %}<p>Peer average unavailable · {{ p.error }}</p>
+    {% else %}<p>{{ p.benchmark.source }} · {{ p.benchmark.cohort }} · {{ p.benchmark.sample_size }} other learners · mean {{ p.benchmark.mean }} · median {{ p.benchmark.median if p.benchmark.median is not none else 'unavailable' }} solves/week for the same route and dates.</p>{% endif %}
+    <form method="post" action="{{ url_for('levels.benchmark') }}">
+      <label>Import aggregate JSON · exclude yourself and include inactive weeks
+        <textarea name="data" rows="8">{{ p.template|tojson(indent=2) }}</textarea>
+      </label>
+      <button class="button small secondary">Import benchmark</button>
+      {% if p.benchmark %}<button name="clear" class="link">Remove benchmark</button>{% endif %}
+    </form>
+  </details>
+  <script type="application/json" data-editor="{{ url_for('levels.lesson', key='KEY') }}" id="path-data">{{ p.chart|tojson }}</script>
+</section>

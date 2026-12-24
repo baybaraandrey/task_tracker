@@ -1,5 +1,12 @@
 {% extends "base.html" %}
 {% block title %}Statistics · Exercise Tracker{% endblock %}
+{% block head %}
+{% if guide and guide.following %}
+<link rel="preload" as="image" href="{{ url_for('static', filename='creatures/'+guide.following.thumb) }}">
+{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css') }}">
+<script defer src="{{ url_for('static', filename='js/collection.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/path.css') }}">{% endblock %}
 {% block content %}
 <div class="page-heading">
   <div><p class="eyebrow">Practice analytics</p><h1>Statistics</h1></div>
@@ -12,6 +19,49 @@
   <div><span>Current streak</span><strong>{{ current_streak }}</strong><small>day{{ '' if current_streak == 1 else 's' }}</small></div>
   <div><span>Longest streak</span><strong>{{ longest_streak }}</strong><small>day{{ '' if longest_streak == 1 else 's' }}</small></div>
 </section>
+
+<div class="path-tabs curve-options" role="group" aria-label="Chart view">
+  <button type="button" aria-pressed="true" aria-controls="learning-path">Learning path</button>
+  <button type="button" aria-pressed="false" aria-controls="exercise-counts">Exercise counts</button>
+</div>
+{% include 'statistics/award.html' %}
+{% include 'statistics/path.html' %}
+<section hidden id="exercise-counts" class="panel learning-curve" aria-labelledby="curve-title">
+  <div class="section-heading">
+    <h2 id="curve-title">Exercise counts</h2>
+    {% if curve %}
+    <div class="curve-options" role="group" aria-label="Chart metric">
+      <button type="button" data-metric="solved" aria-pressed="true">Solved</button>
+      <button type="button" data-metric="remaining" aria-pressed="false">Remaining</button>
+      <button type="button" data-metric="percent" aria-pressed="false">% complete</button>
+    </div>
+    {% endif %}
+  </div>
+  {% if curve %}
+  <div class="curve-readout">
+    <time>{{ today.strftime('%d %b %Y') }}</time>
+    <span><strong data-value="solved">{{ solved }}</strong> solved</span>
+    <span><strong data-value="remaining">{{ total - solved }}</strong> remaining</span>
+    <span><strong data-value="percent">{{ "%.2f"|format(percentage) }}%</strong> complete</span>
+  </div>
+  <div class="curve-plot">
+    <div class="curve-ticks" aria-hidden="true"></div>
+    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+      <path class="curve-fill"></path>
+      <path class="curve-line"></path>
+    </svg>
+    <div class="curve-marker"></div>
+    <input type="range" min="0" max="{{ curve|length - 1 }}" value="{{ curve|length - 1 }}" aria-label="Inspect progress by date">
+  </div>
+  <div class="curve-dates" aria-hidden="true"></div>
+  <p class="muted">Daily progress across all books. Adding exercises can lower your percentage even as you solve more.</p>
+  <script type="application/json" id="curve-data">{{ curve|tojson }}</script>
+  {% else %}
+  <p class="muted">Add exercises to start tracking your learning curve.</p>
+  {% endif %}
+</section>
+<script defer src="{{ url_for('static', filename='js/learning-curve.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/path.js', v=3) }}"></script>
 
 <section class="panel activity-panel">
   <div class="section-heading">

@@ -1,0 +1,45 @@
+{% set base = url_for('static', filename='creatures/') %}
+<div class="guide-strip">
+  {% for item in (guide.current, guide.following) if item %}
+    <button type="button" class="link specimen" data-inspect="{{ item.level }}">
+      <img class="portrait" width="72" height="72" src="{{ base }}{{ item.thumb }}" alt="{{ item.alt }}">
+      <span><small>{{ 'Current' if loop.first else 'Next' }} · L{{ "{:,}".format(item.level) }}{{ ' · Fiction' if item.level > 900 }}</small>
+        <strong>{{ item.name }}</strong>
+        {% if not loop.first %}
+          {% set target = p.chart.levels[p.level] %}
+          <small>{{ target.gap }} XP · {% if target.count %}{{ target.count }} exercise{{ 's' if target.count != 1 }}{% else %}Extend route{% endif %}</small>
+        {% elif item.level == 1000 %}<small>Collection complete</small>{% endif %}
+      </span>
+    </button>
+  {% endfor %}
+</div>
+<div class="path-head">
+  <button type="button" class="link" id="open-guide" aria-haspopup="dialog">My collection · {{ "{:,}".format(guide.count) }} / 1,000</button>
+  <button type="button" class="link" data-inspect="1000">See Level 1,000</button>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="path-head">
+    <h2 id="guide-title">My collection</h2>
+    <button type="button" id="close-guide" class="link">Close</button>
+  </div>
+  <p>{{ guide.current.collection }} · {{ guide.progress }} / 100
+    {% if guide.start < 901 %} · {{ guide.groups[(guide.start-1)//100 + 1] }} starts at L{{ guide.start+100 }}{% else %} · Final collection{% endif %}
+  </p>
+  <p class="muted">Corrections can lower your active level. Creatures you discovered stay here as “Previously reached”.</p>
+  <div class="guide-filters">
+    <label>Level or name<input id="find-creature" type="search" autocomplete="off" autofocus></label>
+    <label>Collection<select id="biome">
+      <option value="">All collections</option>
+      {% for group in guide.groups %}<option value="{{ loop.index0 }}">{{ group }}</option>{% endfor %}
+    </select></label>
+    <label>Status<select id="discovered"><option value="">All</option><option value="earned">Earned</option><option value="future">Future</option></select></label>
+  </div>
+  <div class="path-head">
+    <button type="button" class="link" id="older">Previous</button>
+    <span role="status" id="matches"></span>
+    <button type="button" class="link" id="newer">Next</button>
+    <button type="button" class="link" data-inspect="1000">See Level 1,000</button>
+  </div>
+  <div id="gallery"></div>
+</dialog>
+<script type="application/json" id="guide-data" data-base="{{ base }}" data-url="{{ url_for('statistics.gallery') }}">{{ guide|tojson }}</script>

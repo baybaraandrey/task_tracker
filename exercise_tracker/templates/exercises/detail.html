@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Exercise {{ exercise.identifier }} · Exercise Tracker{% endblock %}
 {% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css') }}">
+<script defer src="{{ url_for('static', filename='js/collection.js') }}"></script>
+
 <script>
   window.MathJax = {
     tex: {
@@ -14,16 +17,54 @@
 {% endblock %}
 {% block content %}
 <div class="exercise-nav"><a href="{{ url_for('books.detail', book_id=exercise.chapter.book_id, _anchor='chapter-' ~ exercise.chapter.id) }}">← Back to chapter</a><div>{% if previous %}<a class="button secondary small" href="{{ url_for('exercises.detail', exercise_id=previous.id) }}">← {{ previous.identifier }}</a>{% endif %}{% if following %}<a class="button secondary small" href="{{ url_for('exercises.detail', exercise_id=following.id) }}">{{ following.identifier }} →</a>{% endif %}</div></div>
+{% include 'statistics/award.html' %}
+{% if progress %}
+<div class="panel practice-update">
+  <strong>Level {{ progress.level }} · {{ progress.xp }} XP</strong>
+  {% if progress.level < 1000 %}
+    {% set next = progress.chart.levels[progress.level] %}
+    · {{ next.gap }} XP to level {{ progress.next_level }}
+    {% if next.count %}· {{ next.count }} exercise{{ 's' if next.count != 1 }} left{% else %}· Route short by {{ next.short }} XP{% endif %}
+    · {{ progress.xp - progress.chart.levels[progress.level-1].xp }} / {{ next.xp - progress.chart.levels[progress.level-1].xp }} XP in this level
+  {% else %}· Collection complete{% endif %}
+    {% if progress.route %}
+    {% set r = progress.route[0] %}
+    <p>{{ progress.next_lesson.title }}</p>
+    <a class="button small" href="{{ url_for('exercises.detail', exercise_id=r.id) }}">Continue with {{ r.identifier }} · +{{ r.xp }} XP</a>
+    {% endif %}
+
+  <a href="{{ url_for('statistics.index', _anchor='learning-path') }}">View learning path</a>
+</div>
+{% endif %}
 <form method="post" enctype="multipart/form-data" id="exercise-form">
 <div class="detail-grid">
   <section class="image-panel panel">
     <div class="section-heading"><h2>Exercise images</h2><span>{{ exercise.images|length }}</span></div>
-    {% if exercise.images %}<div class="image-list">{% for image in exercise.images %}<figure><a href="{{ url_for('exercises.image', filename=image.filename) }}" target="_blank" rel="noopener"><img src="{{ url_for('exercises.image', filename=image.filename) }}" alt="Uploaded image for exercise {{ exercise.identifier }}"></a><figcaption><span title="{{ image.original_filename }}">{{ image.original_filename }}</span><button class="link danger" type="submit" form="delete-image-{{ image.id }}">Delete</button></figcaption></figure>{% endfor %}</div>{% else %}<div class="image-placeholder">No image uploaded</div>{% endif %}
-    <label class="upload-control">Add images <input type="file" name="images" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple data-image-input><small data-image-selection>Select one or more PNG, JPG, JPEG, or WEBP images · maximum 10 MB each</small></label>
+    <label class="upload-control">
+      Add images
+      <input type="file" name="images" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple data-image-input>
+      <small>Choose several files at once or drop them here. PNG, JPG, JPEG or WEBP · 10 MB each.</small>
+    </label>
+    <p class="upload-status" aria-live="polite" data-image-selection></p>
+    <ul class="upload-list" aria-label="Images ready to upload"></ul>
+    {% if exercise.images %}<div class="image-list">{% for image in exercise.images %}<figure><a href="{{ url_for('exercises.image', filename=image.filename) }}" target="_blank" rel="noopener"><img src="{{ url_for('exercises.image', filename=image.filename) }}" alt="Uploaded image for exercise {{ exercise.identifier }}"></a><figcaption><span title="{{ image.original_filename }}">{{ image.original_filename }}</span><button class="link danger" type="submit" form="delete-image-{{ image.id }}">Delete</button></figcaption></figure>{% endfor %}</div>{% endif %}
   </section>
   <section class="editor-panel panel">
     <p class="eyebrow">{{ exercise.chapter.book.subject.name }} / {{ exercise.chapter.book.display_title }}</p><h1>Exercise {{ exercise.identifier }}</h1><p class="muted">{{ exercise.chapter.display_name }}</p>
     <label class="check-row"><input type="checkbox" name="solved" {{ 'checked' if exercise.solved }}><span>Mark as solved</span></label>
+    <details class="compact-details">
+      <summary>{{ weight.awarded or weight.xp }} XP · effort ×{{ (weight.awarded or weight.xp) / 10 }}</summary>
+      <p>{{ weight.previous_source or weight.source }} · {{ weight.previous_reason or weight.reason }}</p>
+      {% if weight.awarded %}<p>Saved award retained on recheck. Current estimate {{ weight.xp }} XP · {{ weight.source }} · {{ weight.reason }}</p>{% endif %}
+      <label>Exercise override
+        <select form="effort" name="xp"><option value="">Use chapter estimate</option>
+        {% for n in range(10,31) %}<option value="{{ n }}" {{ 'selected' if weight.source == 'exercise override' and weight.xp == n }}>×{{ n / 10 }} · {{ n }} XP</option>{% endfor %}</select>
+      </label>
+      <label>Reason <input form="effort" name="reason" maxlength="300" value="{{ weight.reason if weight.source == 'exercise override' }}"></label>
+      <button class="button small secondary" type="submit" form="effort">Save estimate</button>
+      <a href="{{ url_for('levels.weights', id=exercise.chapter_id) }}">Chapter effort</a>
+      <small>Save exercise changes first. This button only saves the estimate.</small>
+    </details>
     <div class="solution-label">
       <div class="solution-heading">
         <label for="solution-text">Solution / notes</label>
@@ -41,6 +82,7 @@
   </section>
 </div>
 </form>
+<form id="effort" method="post" action="{{ url_for('levels.override', key=exercise.id) }}"></form>
 {% for image in exercise.images %}<form id="delete-image-{{ image.id }}" method="post" action="{{ url_for('exercises.delete_image', image_id=image.id) }}" data-confirm="Delete this uploaded image?"></form>{% endfor %}
 <form id="delete-exercise" method="post" action="{{ url_for('exercises.delete', exercise_id=exercise.id) }}" data-confirm="Delete exercise {{ exercise.identifier }} and all saved content?"></form>
 {% endblock %}

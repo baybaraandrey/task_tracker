@@ -30,15 +30,69 @@ document.querySelectorAll(".chapter-toggle").forEach((button) => {
 });
 
 const imageInput = document.querySelector("[data-image-input]");
-if (imageInput) {
-  const selectionText = document.querySelector("[data-image-selection]");
-  const defaultSelectionText = selectionText.textContent;
-  imageInput.addEventListener("change", () => {
-    const count = imageInput.files.length;
-    selectionText.textContent = count
-      ? `${count} image${count === 1 ? "" : "s"} selected · maximum 10 MB each`
-      : defaultSelectionText;
+if (imageInput && typeof DataTransfer === "function") {
+  const control = imageInput.closest(".upload-control");
+  const list = document.querySelector(".upload-list");
+  const status = document.querySelector("[data-image-selection]");
+  const pending = [...imageInput.files];
+
+  // Keep the native form submission and Ctrl+S in sync across picker visits.
+  function renderUploads() {
+    const transfer = new DataTransfer();
+    list.replaceChildren();
+    pending.forEach((file, index) => {
+      transfer.items.add(file);
+      const row = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = file.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "link";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", "Remove " + file.name);
+      remove.addEventListener("click", () => {
+        pending.splice(index, 1);
+        renderUploads();
+        const next = list.children[index] || list.lastElementChild;
+        (next?.querySelector("button") || imageInput).focus();
+      });
+      row.append(name, remove);
+      list.append(row);
+    });
+    imageInput.files = transfer.files;
+    const count = pending.length;
+    status.textContent = count
+      ? `${count} image${count === 1 ? "" : "s"} ready. Choose more or save the exercise to upload.`
+      : "";
+  }
+
+  function addImages(files) {
+    const rejected = [];
+    for (const file of files) {
+      if (!/\.(png|jpe?g|webp)$/i.test(file.name) || file.size > 10 * 1024 * 1024) {
+        rejected.push(file.name);
+      } else {
+        pending.push(file);
+      }
+    }
+    renderUploads();
+    if (rejected.length) {
+      status.textContent += " Skipped unsupported or oversized files: " + rejected.join(", ");
+    }
+  }
+
+  imageInput.addEventListener("change", () => addImages(imageInput.files));
+  control.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    control.classList.add("dragging");
   });
+  control.addEventListener("dragleave", () => control.classList.remove("dragging"));
+  control.addEventListener("drop", (event) => {
+    event.preventDefault();
+    control.classList.remove("dragging");
+    addImages(event.dataTransfer.files);
+  });
+  if (pending.length) renderUploads();
 }
 
 const solutionEditor = document.querySelector("[data-solution-editor]");

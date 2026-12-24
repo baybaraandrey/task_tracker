@@ -1,9 +1,13 @@
 import re
 
-from flask import Blueprint, current_app, flash, redirect, render_template, request, send_from_directory, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, send_from_directory, session, url_for
 from sqlalchemy.exc import IntegrityError
 
 from .. import db
+from ..levels import collection, discovery
+from ..levels.lessons import milestones
+from ..levels.scoring import level
+from ..levels.views import current_plan, exercise_weight
 from ..models import Chapter, Exercise, ExerciseImage, utcnow
 from ..services.image_service import remove_image, save_image, validate_image
 
@@ -75,6 +79,10 @@ def bulk_create(chapter_id):
 
 @bp.route("/<int:exercise_id>", methods=["GET", "POST"])
 def detail(exercise_id):
+    if request.method == "POST":
+        request.files  # Finish receiving uploads before taking the SQLite write lock.
+        # Serialize simultaneous saves before reading the previous solved state.
+        db.session.execute(db.text("UPDATE practice_settings SET id=1"))
     exercise = db.get_or_404(Exercise, exercise_id)
     if request.method == "POST":
         uploads = [
@@ -91,12 +99,14 @@ def detail(exercise_id):
             flash(str(exc), "error")
             previous, following = adjacent_exercises(exercise)
             return render_template(
-                "exercises/detail.html", exercise=exercise,
+                "exercises/detail.html", exercise=exercise, weight=exercise_weight(exercise_id),
                 previous=previous, following=following,
             ), 400
 
         solved = request.form.get("solved") == "on"
-        if solved and not exercise.solved:
+        newly_solved = solved and not exercise.solved
+        if newly_solved:
+            previous_high = discovery.highest()
             exercise.solved_at = utcnow()
         elif not solved:
             exercise.solved_at = None
@@ -113,22 +123,41 @@ def detail(exercise_id):
                     exercise=exercise, filename=filename, original_filename=original,
                     sort_order=starting_sort_order + offset,
                 ))
+            reached = None
+            if newly_solved:
+                db.session.flush()
+                award = exercise_weight(exercise_id).awarded
+                balance = db.session.scalar(db.text("SELECT sum(xp) FROM practice_credit WHERE active"))
+                if level(balance) > previous_high:
+                    result = db.session.execute(milestones.insert().prefix_with("OR IGNORE").values(
+                        level=level(balance), earned_at=utcnow()))
+                    if result.rowcount:
+                        reached = level(balance)
             db.session.commit()
         except Exception:
             db.session.rollback()
             for stored_file in stored_files:
                 remove_image(stored_file, current_app.config["UPLOAD_FOLDER"])
             raise
+        if newly_solved:
+            session["recent_practice"] = exercise_id
+            if reached:
+                collection.celebrate(previous_high, reached, award)
         if uploads:
             flash(
                 f"Exercise saved with {len(uploads)} new image{'s' if len(uploads) != 1 else ''}.",
                 "success",
             )
-        else:
+        elif not reached:
             flash("Exercise saved.", "success")
         return redirect(url_for("exercises.detail", exercise_id=exercise.id))
     previous, following = adjacent_exercises(exercise)
-    return render_template("exercises/detail.html", exercise=exercise, previous=previous, following=following)
+    return render_template(
+        "exercises/detail.html", exercise=exercise, weight=exercise_weight(exercise_id),
+        previous=previous, following=following,
+        award=collection.announcement(),
+        progress=current_plan() if session.pop("recent_practice", None) == exercise_id else None,
+    )
 
 
 @bp.get("/images/<path:filename>")

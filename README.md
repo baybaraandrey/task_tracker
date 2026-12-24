@@ -83,3 +83,9 @@ make pi-deploy PI_HOST=web@raspberrypi.local PI_DIR=/home/web/apps/hibbeler
 ```
 
 Deployment copies any local database and uploads without overwriting existing remote copies. It then installs dependencies, applies migrations, and starts Gunicorn on port 5000. Use `make pi-restart`, `make pi-status`, `make pi-stop`, or `make pi-logs` with the same settings.
+
+## Learning path
+
+Open **Statistics** to inspect your weighted practice level, choose a route, pin a target and continue with the next exercise. **Exercise counts** retains the original count chart. The [learning path guide](AI/LEARNING_PATH.md) covers scoring, migration, rollback, offline coefficient suggestions, optional provider configuration and aggregate benchmark imports.
+
+**My collection** in Statistics opens the local field guide. Discover 900 Earth species and 100 fictional creatures while practicing. See the [collection guide](AI/COLLECTION.md) for screenshots, attribution, migration, recovery and offline verification.

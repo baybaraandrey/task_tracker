@@ -28,10 +28,12 @@ def create_app(config_object="config.Config"):
     migrate.init_app(app, db)
 
     from .routes import register_blueprints
+    from .levels.maintenance import register as register_practice
     from .services.import_service import register_cli
 
     register_blueprints(app)
     register_cli(app)
+    register_practice(app)
 
     @app.errorhandler(413)
     def too_large(_error):

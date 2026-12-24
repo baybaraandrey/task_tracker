@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-heading"><h1>Historical awards</h1><a href="{{ url_for('levels.weights') }}">Effort estimates</a></div>
+<div class="panel">
+<h2>{{ old }} → {{ new }} XP ({{ '%+d'|format(new-old) }}) · Level {{ before }} → {{ after }} ({{ '%+d'|format(after-before) }})</h2>
+<p>{{ changed|length }} awards would change. Inactive awards only contribute after rechecking.</p>
+{% if changed %}
+<details><summary>Review changes</summary>
+{% for row in changed %}<p>#{{ row.exercise_id }} · {{ row.identifier }} {{ '· inactive' if not row.active }} · {{ row.xp }} → {{ row.proposed }} XP · {{ row.new_reason }}</p>{% endfor %}
+</details>
+<form method="post"><input type="hidden" name="token" value="{{ token }}">
+<label class="check-row"><input type="checkbox" required name="confirm" value="yes"> Revalue these awards using current estimates</label>
+<button class="button small">Confirm revaluation</button></form>
+{% endif %}
+{% if undo %}<form method="post" data-confirm="Restore the previous award values?"><input type="hidden" name="token" value="{{ token }}"><button class="link" name="undo">Undo last revaluation ({{ undo|length }} awards)</button></form>{% endif %}
+</div>
+<h2 class="top-space">Latest 30 events</h2>
+<div class="table-wrap"><table><thead><tr><th>UTC</th><th>Exercise</th><th>Event</th><th>XP change</th><th>Award</th></tr></thead><tbody>
+{% for e in audit %}<tr><td>{{ e.at or 'Opening' }}</td><td>#{{ e.exercise_id }}</td><td>{{ e.kind }}</td><td>{{ e.delta }}</td><td>{{ e.xp }} · {{ e.source }} · {{ e.reason }} · {{ e.version }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

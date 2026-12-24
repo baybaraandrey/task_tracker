@@ -74,3 +74,40 @@ def test_streak_calculation_allows_a_streak_ending_yesterday():
 
 def test_activity_levels_group_daily_counts():
     assert [activity_level(count) for count in (0, 1, 2, 4, 7)] == [0, 1, 2, 3, 4]
+
+
+def test_curve_recalculates_after_adding_a_book_and_changing_solved_state(app, client):
+    import json
+
+    def latest():
+        html = client.get("/statistics").get_data(as_text=True)
+        payload = html.split('id="curve-data">')[1].split("</script>")[0]
+        point = json.loads(payload)[-1]
+        return point["solved"], point["total"]
+
+    _, subject, _, _ = make_statistics_library()
+    assert latest() == (4, 5)
+    book = Book(subject=subject, title="New book")
+    chapter = Chapter(book=book, number="1")
+    exercise = Exercise(chapter=chapter, identifier="1-1")
+    db.session.add(book)
+    db.session.commit()
+    assert latest() == (4, 6)
+    client.post(f"/exercises/{exercise.id}", data={"solved": "on"})
+    assert latest() == (5, 6)
+    client.post(f"/exercises/{exercise.id}", data={})
+    assert latest() == (4, 6)
+
+
+def test_curve_uses_daily_library_size_and_local_dates():
+    from zoneinfo import ZoneInfo
+    from exercise_tracker.routes.statistics import build_learning_curve
+
+    rows = [
+        (datetime(2026, 1, 1), True, datetime(2026, 1, 1, 23, 30)),
+        (datetime(2026, 1, 4), False, None),
+    ]
+    curve, _ = build_learning_curve(rows, date(2026, 1, 4), ZoneInfo("Europe/Oslo"))
+    assert [(day["total"], day["solved"]) for day in curve] == [
+        (1, 0), (1, 1), (1, 1), (2, 1),
+    ]
