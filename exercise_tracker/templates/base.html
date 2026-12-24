@@ -1,9 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Exercise Tracker{% endblock %}</title>
+  <script>
+    // Apply the preference before the stylesheet loads to avoid a flash on navigation.
+    try {
+      if (localStorage.getItem("tracker-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch { /* Storage may be disabled. */ }
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   {% block head %}{% endblock %}
   <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
@@ -21,6 +29,16 @@
         <a href="{{ url_for('statistics.index') }}">Statistics</a>
         <a href="{{ url_for('books.create') }}">Add Book</a>
       </nav>
+      <button class="theme-toggle" type="button">
+        <span class="to-light">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5"/></svg>
+          <span class="sr-only">Switch to </span>Light mode
+        </span>
+        <span class="to-dark">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <span class="sr-only">Switch to </span>Dark mode
+        </span>
+      </button>
     </div>
   </header>
   <main class="container">
