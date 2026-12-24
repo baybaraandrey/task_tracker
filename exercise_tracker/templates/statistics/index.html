@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Statistics · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Practice analytics</p><h1>Statistics</h1></div>
+  <a href="{{ url_for('history.index') }}">View solved history</a>
+</div>
+
+<section class="statistics-summary" aria-label="Progress summary">
+  <div><span>Overall progress</span><strong>{{ solved }} / {{ total }}</strong><small>{{ "%.1f"|format(percentage) }}% complete</small></div>
+  <div><span>Solved today</span><strong>{{ today_count }}</strong><small>{{ today.strftime('%d %b %Y') }}</small></div>
+  <div><span>Current streak</span><strong>{{ current_streak }}</strong><small>day{{ '' if current_streak == 1 else 's' }}</small></div>
+  <div><span>Longest streak</span><strong>{{ longest_streak }}</strong><small>day{{ '' if longest_streak == 1 else 's' }}</small></div>
+</section>
+
+<section class="panel activity-panel">
+  <div class="section-heading">
+    <div><h2>Exercise activity</h2><p>{{ solved }} exercise{{ '' if solved == 1 else 's' }} solved overall</p></div>
+    <div class="activity-recent"><span><strong>{{ week_count }}</strong> last 7 days</span><span><strong>{{ month_count }}</strong> last 30 days</span></div>
+  </div>
+  <div class="heatmap-scroll" tabindex="0" aria-label="Daily solved exercise heatmap from {{ heatmap_start.isoformat() }} through {{ today.isoformat() }}">
+    <div class="heatmap-chart">
+      <div class="heatmap-months" aria-hidden="true">
+        {% for month in month_labels %}<span style="grid-column: {{ month.column }} / span 4">{{ month.label }}</span>{% endfor %}
+      </div>
+      <div class="heatmap-body">
+        <div class="heatmap-weekdays" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span></div>
+        <div class="heatmap-grid" role="grid">
+          {% for day in heatmap_days %}
+          <span class="heatmap-cell level-{{ day.level }} {{ 'future' if day.future }}"
+                role="gridcell" data-date="{{ day.date.isoformat() }}" data-count="{{ day.count }}"
+                title="{{ day.count }} exercise{{ '' if day.count == 1 else 's' }} solved on {{ day.date.strftime('%d %b %Y') }}"
+                aria-label="{{ day.count }} exercise{{ '' if day.count == 1 else 's' }} solved on {{ day.date.strftime('%d %B %Y') }}"></span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="heatmap-footer"><span>Each square represents one day over the last year.</span><span class="heatmap-legend">Less <i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i> More</span></div>
+</section>
+
+<section class="section-heading top-space"><h2>Progress by subject</h2></section>
+{% if subjects %}
+<div class="subject-progress-grid">
+  {% for subject in subjects %}
+  <article class="panel subject-progress-card">
+    <div><strong>{{ subject.name }}</strong><span>{{ subject.solved_exercises }} / {{ subject.total_exercises }}</span></div>
+    {% with item=subject %}{% include "_progress.html" %}{% endwith %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><h2>No progress yet</h2><p>Add a subject and some exercises to begin tracking activity.</p></div>
+{% endif %}
+
+{% if books %}
+<section class="section-heading top-space"><h2>Progress by book</h2></section>
+<div class="table-wrap"><table><thead><tr><th>Book</th><th>Subject</th><th>Solved</th><th>Completion</th></tr></thead><tbody>
+  {% for book in books %}
+  <tr>
+    <td><a href="{{ url_for('books.detail', book_id=book.id) }}"><strong>{{ book.display_title }}</strong></a></td>
+    <td>{{ book.subject_name }}</td>
+    <td>{{ book.solved_exercises }} / {{ book.total_exercises }}</td>
+    <td class="book-progress-cell"><div class="progress-row"><span>{{ "%.1f"|format(book.completion_percentage) }}%</span></div><div class="progress"><span style="width: {{ book.completion_percentage }}%"></span></div></td>
+  </tr>
+  {% endfor %}
+</tbody></table></div>
+{% endif %}
+{% endblock %}

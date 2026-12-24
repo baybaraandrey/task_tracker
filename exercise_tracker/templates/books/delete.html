@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Delete Book · Exercise Tracker{% endblock %}
+{% block content %}<div class="narrow"><p class="eyebrow">Confirm deletion</p><h1>Delete {{ book.display_title }}?</h1><div class="panel"><p>This permanently deletes all {{ book.chapters|length }} chapters, {{ book.total_exercises }} exercises, saved solutions, and image records belonging to this book.</p><form method="post"><div class="form-actions"><button class="button danger-button" type="submit">Delete book</button><a class="button secondary" href="{{ url_for('books.detail', book_id=book.id) }}">Cancel</a></div></form></div></div>{% endblock %}

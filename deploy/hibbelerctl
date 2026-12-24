@@ -1,0 +1,75 @@
+#!/bin/sh
+set -eu
+
+APP_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PID_FILE="$APP_DIR/runtime/gunicorn.pid"
+LOG_DIR="$APP_DIR/runtime/logs"
+
+is_running() {
+    [ -f "$PID_FILE" ] || return 1
+    pid=$(cat "$PID_FILE")
+    [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null
+}
+
+start_app() {
+    if is_running; then
+        echo "Exercise Tracker is already running (PID $(cat "$PID_FILE"))."
+        return 0
+    fi
+    rm -f "$PID_FILE"
+    mkdir -p "$LOG_DIR"
+    "$APP_DIR/.venv/bin/gunicorn" \
+        --chdir "$APP_DIR" \
+        --bind 0.0.0.0:5000 \
+        --workers "${HIBBELER_WORKERS:-2}" \
+        --threads "${HIBBELER_THREADS:-2}" \
+        --timeout 120 \
+        --daemon \
+        --pid "$PID_FILE" \
+        --access-logfile "$LOG_DIR/access.log" \
+        --error-logfile "$LOG_DIR/error.log" \
+        --capture-output \
+        run:app
+    sleep 1
+    if ! is_running; then
+        echo "Exercise Tracker failed to start. Check $LOG_DIR/error.log." >&2
+        return 1
+    fi
+    echo "Exercise Tracker started on 0.0.0.0:5000 (PID $(cat "$PID_FILE"))."
+}
+
+stop_app() {
+    if ! is_running; then
+        rm -f "$PID_FILE"
+        echo "Exercise Tracker is not running."
+        return 0
+    fi
+    pid=$(cat "$PID_FILE")
+    kill -TERM "$pid"
+    attempts=0
+    while kill -0 "$pid" 2>/dev/null && [ "$attempts" -lt 20 ]; do
+        sleep 1
+        attempts=$((attempts + 1))
+    done
+    if kill -0 "$pid" 2>/dev/null; then
+        echo "Exercise Tracker did not stop within 20 seconds." >&2
+        return 1
+    fi
+    rm -f "$PID_FILE"
+    echo "Exercise Tracker stopped."
+}
+
+case "${1:-}" in
+    start) start_app ;;
+    stop) stop_app ;;
+    restart) stop_app; start_app ;;
+    status)
+        if is_running; then
+            echo "Exercise Tracker is running on 0.0.0.0:5000 (PID $(cat "$PID_FILE"))."
+        else
+            echo "Exercise Tracker is not running."
+            exit 1
+        fi
+        ;;
+    *) echo "Usage: $0 {start|stop|restart|status}" >&2; exit 2 ;;
+esac

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Random History · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Random exercise</p><h1>Random History</h1></div><a class="button secondary" href="{{ url_for('random_picker.index') }}">Back to picker</a></div>
+{% if draws %}
+<div class="table-wrap"><table><thead><tr><th>Drawn</th><th>Exercise</th><th>Book</th><th>Chapter</th><th>State</th><th class="actions">Action</th></tr></thead><tbody>
+{% for draw in draws %}<tr><td>{{ draw.drawn_at.strftime('%Y-%m-%d %H:%M') }}</td><td><strong>{{ draw.exercise.identifier }}</strong></td><td>{{ draw.exercise.chapter.book.display_title }}</td><td>{{ draw.exercise.chapter.display_name }}</td><td class="{{ 'text-solved' if draw.exercise.solved else 'text-unsolved' }}">{{ 'Solved' if draw.exercise.solved else 'Unsolved' }}</td><td class="actions"><a href="{{ url_for('exercises.detail', exercise_id=draw.exercise.id) }}">Open</a><form method="post" action="{{ url_for('random_picker.delete_history_entry', draw_id=draw.id) }}" data-confirm="Remove exercise {{ draw.exercise.identifier }} from random history? It can be generated again; the exercise itself will not be deleted."><button class="link danger" type="submit">Remove</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty"><h2>No random history yet</h2><p>Generate an exercise and it will appear here.</p><a class="button" href="{{ url_for('random_picker.index') }}">Open picker</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if subject else 'Add' }} Subject · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="narrow"><p class="eyebrow">Subjects</p><h1>{{ 'Edit subject' if subject else 'Add subject' }}</h1>
+<form method="post" class="panel form-stack">
+  <label>Name <span class="required">required</span><input name="name" required maxlength="160" value="{{ request.form.get('name', subject.name if subject else '') }}"></label>
+  <label>Description <span class="optional">optional</span><textarea name="description" rows="4">{{ request.form.get('description', subject.description if subject and subject.description else '') }}</textarea></label>
+  <div class="form-actions"><button class="button" type="submit">Save subject</button><a class="button secondary" href="{{ url_for('subjects.index') }}">Cancel</a></div>
+</form></div>
+{% endblock %}

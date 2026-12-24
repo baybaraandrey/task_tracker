@@ -1,0 +1,7 @@
+<div class="progress-row">
+  <span>{{ item.solved_exercises }} / {{ item.total_exercises }} solved</span>
+  <strong>{{ "%.1f"|format(item.completion_percentage) }}%</strong>
+</div>
+<div class="progress" role="progressbar" aria-valuenow="{{ item.completion_percentage }}" aria-valuemin="0" aria-valuemax="100">
+  <span style="width: {{ item.completion_percentage }}%"></span>
+</div>

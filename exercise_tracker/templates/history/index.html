@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Solved History · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Completed work</p><h1>Solved History</h1></div>
+  <span class="history-count">{{ exercises|length }} solved exercise{{ '' if exercises|length == 1 else 's' }}</span>
+</div>
+{% if exercises %}
+<div class="table-wrap"><table><thead><tr><th>Solved</th><th>Exercise</th><th>Subject</th><th>Book</th><th>Chapter</th><th class="actions">Action</th></tr></thead><tbody>
+{% for exercise in exercises %}
+<tr>
+  <td><time datetime="{{ (exercise.solved_at or exercise.updated_at).isoformat() }}">{{ (exercise.solved_at or exercise.updated_at).strftime('%Y-%m-%d %H:%M') }}</time></td>
+  <td><strong>{{ exercise.identifier }}</strong></td>
+  <td>{{ exercise.chapter.book.subject.name }}</td>
+  <td>{{ exercise.chapter.book.display_title }}</td>
+  <td>{{ exercise.chapter.display_name }}</td>
+  <td class="actions"><a href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}">Open</a></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="empty"><h2>No solved exercises yet</h2><p>Exercises appear here when they are marked solved.</p><a class="button" href="{{ url_for('dashboard.index') }}">Open dashboard</a></div>
+{% endif %}
+{% endblock %}

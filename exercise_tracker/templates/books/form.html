@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if book else 'Add' }} Book · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="narrow"><p class="eyebrow">Books</p><h1>{{ 'Edit book' if book else 'Add book' }}</h1>
+{% if not subjects %}<div class="alert alert-error">Create a subject before adding a book. <a href="{{ url_for('subjects.create') }}">Add subject</a></div>{% endif %}
+<form method="post" class="panel form-stack">
+  <label>Subject <span class="required">required</span><select name="subject_id" required><option value="">Choose subject</option>{% for subject in subjects %}<option value="{{ subject.id }}" {{ 'selected' if request.form.get('subject_id', draft.subject_id|string if draft.subject_id else '') == subject.id|string }}>{{ subject.name }}</option>{% endfor %}</select></label>
+  <label>Title <span class="required">required</span><input name="title" required maxlength="240" value="{{ request.form.get('title', draft.title or '') }}"></label>
+  <div class="form-grid"><label>Short title <input name="short_title" maxlength="120" value="{{ request.form.get('short_title', draft.short_title or '') }}"></label><label>Author <input name="author" maxlength="160" value="{{ request.form.get('author', draft.author or '') }}"></label><label>Edition <input name="edition" maxlength="80" value="{{ request.form.get('edition', draft.edition or '') }}"></label><label>Units <input name="units" maxlength="80" value="{{ request.form.get('units', draft.units or '') }}"></label><label>Sort order <input type="number" name="sort_order" value="{{ request.form.get('sort_order', draft.sort_order or 0) }}"></label></div>
+  <label>Description <textarea name="description" rows="3">{{ request.form.get('description', draft.description or '') }}</textarea></label>
+  <div class="form-actions"><button class="button" type="submit" {% if not subjects %}disabled{% endif %}>Save book</button><a class="button secondary" href="{{ url_for('books.index') }}">Cancel</a></div>
+</form></div>
+{% endblock %}

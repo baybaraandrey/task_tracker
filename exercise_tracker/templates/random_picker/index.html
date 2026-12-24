@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Random Exercise · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Practice selection</p><h1>Random Exercise</h1></div>
+  <a href="{{ url_for('random_picker.history') }}">View random history</a>
+</div>
+
+<form method="post" action="{{ url_for('random_picker.generate') }}" class="panel picker-form" data-random-picker data-picker-url="{{ url_for('random_picker.index') }}">
+  <div class="picker-controls">
+    <label>Subject
+      <select name="subject_id" required data-scope-subject>
+        {% if not subjects %}<option value="">No subjects available</option>{% endif %}
+        {% for subject in subjects %}<option value="{{ subject.id }}" {{ 'selected' if subject.id == subject_id }}>{{ subject.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Book
+      <select name="book_id" data-scope-book {{ 'disabled' if not subject_id }}>
+        <option value="">All books in subject</option>
+        {% for book in books %}<option value="{{ book.id }}" {{ 'selected' if book.id == book_id }}>{{ book.display_title }}</option>{% endfor %}
+      </select>
+    </label>
+    <div class="picker-field">
+      <span class="picker-field-label">Chapters</span>
+      <details class="chapter-multiselect {{ 'disabled' if not book_id }}" data-scope-chapter>
+        <summary aria-disabled="{{ 'false' if book_id else 'true' }}">
+          <span data-chapter-summary>
+            {% if not book_id %}Choose a book first
+            {% elif not chapter_ids %}All chapters
+            {% elif chapter_ids|length == 1 %}{{ (chapters|selectattr('id', 'equalto', chapter_ids[0])|first).display_name }}
+            {% else %}{{ chapter_ids|length }} chapters selected{% endif %}
+          </span>
+        </summary>
+        {% if book_id %}
+        <div class="chapter-multiselect-menu">
+          <div class="chapter-multiselect-options">
+            <label class="chapter-multiselect-option all-chapters-option">
+              <input type="checkbox" data-all-chapters {{ 'checked' if not chapter_ids }}>
+              <span>All chapters</span>
+            </label>
+            {% for chapter in chapters %}
+            <label class="chapter-multiselect-option">
+              <input type="checkbox" name="chapter_id" value="{{ chapter.id }}" data-chapter-name="{{ chapter.display_name }}" {{ 'checked' if chapter.id in chapter_ids }}>
+              <span>{{ chapter.display_name }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          <button class="button small chapter-multiselect-apply" type="submit" formmethod="get" formaction="{{ url_for('random_picker.index') }}">Apply selection</button>
+        </div>
+        {% endif %}
+      </details>
+    </div>
+    <label>Exercise state
+      <select name="solved_filter" data-scope-state>
+        <option value="unsolved" {{ 'selected' if solved_filter == 'unsolved' }}>Unsolved only</option>
+        <option value="solved" {{ 'selected' if solved_filter == 'solved' }}>Solved only</option>
+        <option value="all" {{ 'selected' if solved_filter == 'all' }}>All exercises</option>
+      </select>
+    </label>
+    <label>Number of exercises
+      <input type="number" name="count" min="1" max="100" value="{{ count }}" required>
+    </label>
+  </div>
+  <div class="picker-actions">
+    <button class="button" type="submit" {{ 'disabled' if not subjects }}>Generate Random Exercises</button>
+    <small>Selections are saved to persistent random history.</small>
+  </div>
+</form>
+
+{% if counts %}
+<section class="pool-stats" aria-label="Current random pool">
+  <div><span>Matching exercises</span><strong>{{ counts.total }}</strong></div>
+  <div><span>Already generated</span><strong>{{ counts.drawn }}</strong></div>
+  <div><span>Remaining unused</span><strong>{{ counts.remaining }}</strong></div>
+</section>
+
+{% if not books %}
+<p class="picker-notice">This subject has no books yet.</p>
+{% elif book_id and counts.scope_total == 0 %}
+<p class="picker-notice">This book does not contain imported exercise identifiers yet.</p>
+{% elif counts.total == 0 %}
+<p class="picker-notice">No exercises match the selected solved-state filter.</p>
+{% elif counts.remaining == 0 %}
+<p class="picker-notice">All eligible exercises in this selection have already been generated.</p>
+{% endif %}
+{% endif %}
+
+{% if results %}
+<section class="random-results">
+  <div class="section-heading"><h2>Generated exercises</h2><a class="button secondary small" href="{{ url_for('exercises.detail', exercise_id=results[0].exercise.id) }}">Open First Exercise</a></div>
+  <div class="result-grid">
+    {% for draw in results %}
+    {% set exercise = draw.exercise %}
+    <article class="result-card">
+      <span class="result-identifier {{ 'solved' if exercise.solved else 'unsolved' }}">{{ exercise.identifier }}</span>
+      <div><strong>{{ exercise.chapter.book.display_title }}</strong><p>{{ exercise.chapter.display_name }}</p><small class="{{ 'text-solved' if exercise.solved else 'text-unsolved' }}">{{ 'Solved' if exercise.solved else 'Unsolved' }}</small></div>
+      <a href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}">Open →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if subject_id %}
+<section class="reset-panel">
+  <div><h2>Reset current scope</h2><p>Allow previously generated exercises in the selected subject, book, and chapters to be drawn again. Solved states are not changed.</p></div>
+  <form method="post" action="{{ url_for('random_picker.reset') }}" data-confirm="Reset random history for the current subject, book, and chapter selection?">
+    <input type="hidden" name="subject_id" value="{{ subject_id }}">
+    <input type="hidden" name="book_id" value="{{ book_id or '' }}">
+    {% for selected_chapter_id in chapter_ids %}<input type="hidden" name="chapter_id" value="{{ selected_chapter_id }}">{% endfor %}
+    <input type="hidden" name="solved_filter" value="{{ solved_filter }}">
+    <input type="hidden" name="count" value="{{ count }}">
+    <button class="button secondary" type="submit" {{ 'disabled' if reset_count == 0 }}>Reset Random History{% if reset_count %} ({{ reset_count }}){% endif %}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+# Python environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local application state and configuration
+/instance/*
+/runtime/
+*.db
+*.db-*
+*.sqlite*
+!/instance/tracker.db
+*.log
+*.pid
+.env
+.env.*
+!.env.example
+.flaskenv
+/Makefile.local
+/.aws/
+/.agents/
+/.codex/
+
+# Development notes and desktop files
+/*codex_prompt*.txt
+.DS_Store

@@ -1,0 +1,17 @@
+{
+  "subject": "Engineering Mechanics",
+  "book": {
+    "title": "Demonstration Statics Workbook",
+    "short_title": "Demo Statics",
+    "author": "Local Demo",
+    "edition": "1",
+    "units": "SI"
+  },
+  "chapters": [
+    {
+      "number": "1",
+      "title": "Sample Chapter",
+      "exercises": ["D1-1", "D1-2", "D1-3", "D1-4", "D1-5"]
+    }
+  ]
+}

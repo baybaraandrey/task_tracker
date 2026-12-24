@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Exercise {{ exercise.identifier }} · Exercise Tracker{% endblock %}
+{% block head %}
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [["$", "$"], ["\\(", "\\)"]],
+      displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+    },
+    options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+{% endblock %}
+{% block content %}
+<div class="exercise-nav"><a href="{{ url_for('books.detail', book_id=exercise.chapter.book_id, _anchor='chapter-' ~ exercise.chapter.id) }}">← Back to chapter</a><div>{% if previous %}<a class="button secondary small" href="{{ url_for('exercises.detail', exercise_id=previous.id) }}">← {{ previous.identifier }}</a>{% endif %}{% if following %}<a class="button secondary small" href="{{ url_for('exercises.detail', exercise_id=following.id) }}">{{ following.identifier }} →</a>{% endif %}</div></div>
+<form method="post" enctype="multipart/form-data" id="exercise-form">
+<div class="detail-grid">
+  <section class="image-panel panel">
+    <div class="section-heading"><h2>Exercise images</h2><span>{{ exercise.images|length }}</span></div>
+    {% if exercise.images %}<div class="image-list">{% for image in exercise.images %}<figure><a href="{{ url_for('exercises.image', filename=image.filename) }}" target="_blank" rel="noopener"><img src="{{ url_for('exercises.image', filename=image.filename) }}" alt="Uploaded image for exercise {{ exercise.identifier }}"></a><figcaption><span title="{{ image.original_filename }}">{{ image.original_filename }}</span><button class="link danger" type="submit" form="delete-image-{{ image.id }}">Delete</button></figcaption></figure>{% endfor %}</div>{% else %}<div class="image-placeholder">No image uploaded</div>{% endif %}
+    <label class="upload-control">Add images <input type="file" name="images" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple data-image-input><small data-image-selection>Select one or more PNG, JPG, JPEG, or WEBP images · maximum 10 MB each</small></label>
+  </section>
+  <section class="editor-panel panel">
+    <p class="eyebrow">{{ exercise.chapter.book.subject.name }} / {{ exercise.chapter.book.display_title }}</p><h1>Exercise {{ exercise.identifier }}</h1><p class="muted">{{ exercise.chapter.display_name }}</p>
+    <label class="check-row"><input type="checkbox" name="solved" {{ 'checked' if exercise.solved }}><span>Mark as solved</span></label>
+    <div class="solution-label">
+      <div class="solution-heading">
+        <label for="solution-text">Solution / notes</label>
+        <div class="solution-tabs" role="group" aria-label="Solution view">
+          <button type="button" class="active" data-solution-tab="edit" aria-pressed="true">Edit</button>
+          <button type="button" data-solution-tab="preview" aria-pressed="false">Preview</button>
+        </div>
+      </div>
+      <textarea id="solution-text" name="solution_text" rows="18" placeholder="Write your solution or notes here…" data-solution-editor>{{ exercise.solution_text }}</textarea>
+      <div class="solution-preview" data-solution-preview hidden>{{ exercise.solution_text }}</div>
+      <small>LaTeX supported: <code>$x^2$</code> inline or <code>$$\sum F = 0$$</code> on its own line.</small>
+    </div>
+    <details class="compact-details"><summary>Ordering and deletion</summary><label>Sort order <input type="number" name="sort_order" value="{{ exercise.sort_order }}"></label><button class="link danger" type="submit" form="delete-exercise">Delete exercise</button></details>
+    <div class="form-actions sticky-actions"><button class="button" type="submit">Save exercise</button><span class="muted"><kbd>Ctrl</kbd> + <kbd>S</kbd></span></div>
+  </section>
+</div>
+</form>
+{% for image in exercise.images %}<form id="delete-image-{{ image.id }}" method="post" action="{{ url_for('exercises.delete_image', image_id=image.id) }}" data-confirm="Delete this uploaded image?"></form>{% endfor %}
+<form id="delete-exercise" method="post" action="{{ url_for('exercises.delete', exercise_id=exercise.id) }}" data-confirm="Delete exercise {{ exercise.identifier }} and all saved content?"></form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">Overview</p><h1>Dashboard</h1></div>
+  <a class="button" href="{{ url_for('books.create') }}">Add book</a>
+</div>
+<section class="stats" aria-label="Exercise summary">
+  <div><span>Total exercises</span><strong>{{ total }}</strong></div>
+  <div><span>Solved</span><strong class="text-solved">{{ solved }}</strong></div>
+  <div><span>Unsolved</span><strong class="text-unsolved">{{ total - solved }}</strong></div>
+  <div><span>Completion</span><strong>{{ "%.1f"|format(percentage) }}%</strong></div>
+</section>
+
+<section class="section-heading"><h2>Books</h2><a href="{{ url_for('books.index') }}">Manage books</a></section>
+{% if books %}
+<div class="book-grid">
+  {% for book in books %}
+  <a class="book-card" href="{{ url_for('books.detail', book_id=book.id) }}">
+    <span class="eyebrow">{{ book.subject.name }}</span>
+    <h3>{{ book.display_title }}</h3>
+    <p class="muted metadata">{% if book.edition %}{{ book.edition }} edition{% endif %}{% if book.units %} · {{ book.units }} units{% endif %}</p>
+    {% with item=book %}{% include "_progress.html" %}{% endwith %}
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><h2>No books yet</h2><p>Create a subject and book, or import the sample JSON from the command line.</p><a class="button" href="{{ url_for('subjects.create') }}">Add a subject</a></div>
+{% endif %}
+
+{% if subjects %}
+<section class="section-heading top-space"><h2>Subjects</h2></section>
+<div class="compact-list">
+  {% for subject in subjects %}
+  <div><span><strong>{{ subject.name }}</strong><small>{{ subject.books|length }} book{{ '' if subject.books|length == 1 else 's' }}</small></span><span>{{ subject.solved_exercises }} / {{ subject.total_exercises }} solved · {{ "%.1f"|format(subject.completion_percentage) }}%</span></div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

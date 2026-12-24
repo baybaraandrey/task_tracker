@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ book.display_title }} · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="book-header">
+  <div><p class="eyebrow">{{ book.subject.name }}</p><h1>{{ book.title }}</h1><p class="muted metadata">{% if book.author %}{{ book.author }}{% endif %}{% if book.edition %} · {{ book.edition }} edition{% endif %}{% if book.units %} · {{ book.units }} units{% endif %}</p></div>
+  <div class="book-header-progress">{% with item=book %}{% include "_progress.html" %}{% endwith %}<a href="{{ url_for('books.edit', book_id=book.id) }}">Edit book</a></div>
+</div>
+<div class="toolbar">
+  <form method="get" class="filter-form">
+    <label class="sr-only" for="q">Search identifier</label><input id="q" name="q" value="{{ query }}" placeholder="Search identifier">
+    <select name="status" aria-label="Filter by status"><option value="all" {{ 'selected' if status == 'all' }}>All exercises</option><option value="solved" {{ 'selected' if status == 'solved' }}>Solved only</option><option value="unsolved" {{ 'selected' if status == 'unsolved' }}>Unsolved only</option></select>
+    <button class="button small" type="submit">Filter</button>{% if query or status != 'all' %}<a href="{{ url_for('books.detail', book_id=book.id) }}">Clear</a>{% endif %}
+  </form>
+  <a class="button secondary small" href="{{ url_for('chapters.create', book_id=book.id) }}">Add chapter</a>
+</div>
+
+{% if book.chapters %}
+<div class="chapters">
+{% for chapter in book.chapters %}
+<section class="chapter" id="chapter-{{ chapter.id }}">
+  <header class="chapter-header">
+    <h2>
+      <button type="button" class="chapter-toggle" aria-expanded="false" aria-controls="exercises-{{ chapter.id }}">
+        {{ chapter.display_name }}
+        <span>{{ chapter.solved_exercises }} / {{ chapter.total_exercises }} solved · {{ "%.1f"|format(chapter.completion_percentage) }}%</span>
+      </button>
+    </h2>
+    <div class="chapter-actions"><a href="{{ url_for('exercises.create', chapter_id=chapter.id) }}">Add one</a><a href="{{ url_for('exercises.bulk_create', chapter_id=chapter.id) }}">Bulk add</a><a href="{{ url_for('chapters.edit', chapter_id=chapter.id) }}">Edit</a><form method="post" action="{{ url_for('chapters.delete', chapter_id=chapter.id) }}" data-confirm="Delete this chapter and all of its exercises?"><button class="link danger" type="submit">Delete</button></form></div>
+  </header>
+  <div id="exercises-{{ chapter.id }}" hidden>
+    {% if visible[chapter.id] %}<div class="exercise-grid">{% for exercise in visible[chapter.id] %}<a class="exercise-tile {{ 'solved' if exercise.solved else 'unsolved' }}" href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}" title="{{ exercise.identifier }} — {{ 'solved' if exercise.solved else 'unsolved' }}{% if exercise.images %}; image attached{% endif %}{% if exercise.solution_text %}; solution saved{% endif %}"><span>{{ exercise.identifier }}</span>{% if exercise.images or exercise.solution_text %}<i aria-hidden="true">{{ '●' if exercise.images else '·' }}</i>{% endif %}</a>{% endfor %}</div>{% else %}<p class="empty-inline">{{ 'No exercises match this filter.' if chapter.exercises else 'No exercises yet.' }}</p>{% endif %}
+  </div>
+</section>
+{% endfor %}
+</div>
+{% else %}<div class="empty"><h2>No chapters yet</h2><p>Add the first chapter, then add exercise identifiers individually or in bulk.</p><a class="button" href="{{ url_for('chapters.create', book_id=book.id) }}">Add chapter</a></div>{% endif %}
+{% endblock %}

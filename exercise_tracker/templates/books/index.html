@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Books · Exercise Tracker{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Library</p><h1>Books</h1></div><a class="button" href="{{ url_for('books.create') }}">Add book</a></div>
+{% if books %}<div class="book-grid">{% for book in books %}<div class="book-card static"><span class="eyebrow">{{ book.subject.name }}</span><h3><a href="{{ url_for('books.detail', book_id=book.id) }}">{{ book.title }}</a></h3><p class="muted metadata">{{ book.author or '' }}{% if book.edition %} · {{ book.edition }} edition{% endif %}{% if book.units %} · {{ book.units }}{% endif %}</p>{% with item=book %}{% include "_progress.html" %}{% endwith %}<div class="card-actions"><a href="{{ url_for('books.detail', book_id=book.id) }}">Open</a><a href="{{ url_for('books.edit', book_id=book.id) }}">Edit</a><a class="danger" href="{{ url_for('books.confirm_delete', book_id=book.id) }}">Delete</a></div></div>{% endfor %}</div>{% else %}<div class="empty"><p>No books yet.</p></div>{% endif %}
+{% endblock %}
