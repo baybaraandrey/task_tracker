@@ -1,0 +1,352 @@
+{
+  "0": [
+    "Zombie",
+    "The Walking Dead",
+    "Instinctive pursuit with little flexible planning"
+  ],
+  "10": [
+    "Slimer",
+    "Ghostbusters",
+    "Appetite, curiosity and simple goals"
+  ],
+  "20": [
+    "Patrick Star",
+    "SpongeBob SquarePants",
+    "Literal reasoning and surprising associations"
+  ],
+  "35": [
+    "Doomsday",
+    "DC",
+    "Distinguish biological adaptation from conscious strategy"
+  ],
+  "50": [
+    "Solomon Grundy",
+    "DC",
+    "Simple goals and fragmented memory in the chosen portrayal"
+  ],
+  "65": [
+    "Bizarro",
+    "DC",
+    "Inverted conventions and inconsistent logic"
+  ],
+  "80": [
+    "Bebop",
+    "Teenage Mutant Ninja Turtles",
+    "Following plans and improvising under pressure"
+  ],
+  "90": [
+    "Rocksteady",
+    "Teenage Mutant Ninja Turtles",
+    "Practical combat experience"
+  ],
+  "100": [
+    "Homer Simpson",
+    "The Simpsons",
+    "Familiar routines and flashes of ingenuity"
+  ],
+  "125": [
+    "Killer Croc",
+    "DC",
+    "Navigation and survival in familiar terrain"
+  ],
+  "150": [
+    "Rhino",
+    "Marvel",
+    "Direct tactics and practical experience"
+  ],
+  "170": [
+    "Harley Quinn",
+    "DC",
+    "Psychological insight and unpredictable improvisation"
+  ],
+  "190": [
+    "Raphael",
+    "Teenage Mutant Ninja Turtles",
+    "Tactical improvisation"
+  ],
+  "210": [
+    "Wolverine",
+    "Marvel",
+    "Accumulated experience and survival judgement"
+  ],
+  "230": [
+    "Deadpool",
+    "Marvel",
+    "Unexpected tactics and adaptability"
+  ],
+  "250": [
+    "Hawkeye",
+    "Marvel",
+    "Spatial prediction and precision"
+  ],
+  "270": [
+    "Black Widow",
+    "Marvel",
+    "Reading motives and managing deception"
+  ],
+  "290": [
+    "Green Arrow",
+    "DC",
+    "Tactical planning and resourcefulness"
+  ],
+  "310": [
+    "Captain America",
+    "Marvel",
+    "Leadership and battlefield coordination"
+  ],
+  "330": [
+    "Deathstroke",
+    "DC",
+    "Rapid tactical analysis"
+  ],
+  "350": [
+    "Taskmaster",
+    "Marvel",
+    "Learning movement through observation"
+  ],
+  "360": [
+    "Nightwing",
+    "DC",
+    "Investigation and team leadership"
+  ],
+  "375": [
+    "The Riddler",
+    "DC",
+    "Mathematical puzzles and formal logic"
+  ],
+  "390": [
+    "Joker",
+    "DC",
+    "Anticipating reactions and unconventional planning"
+  ],
+  "400": [
+    "Sherlock Holmes",
+    "Arthur Conan Doyle",
+    "Inference from incomplete evidence"
+  ],
+  "420": [
+    "Donatello",
+    "Teenage Mutant Ninja Turtles",
+    "Robotics, electronics and mechanical design"
+  ],
+  "440": [
+    "Peter Parker",
+    "Marvel",
+    "Physics, chemistry and invention"
+  ],
+  "460": [
+    "Barbara Gordon",
+    "DC",
+    "Computing and information analysis"
+  ],
+  "475": [
+    "Nikola Tesla",
+    "History",
+    "Electrical engineering and visualization"
+  ],
+  "490": [
+    "Doctor Octopus",
+    "Marvel",
+    "Robotics and advanced physics"
+  ],
+  "500": [
+    "Batman",
+    "DC",
+    "Investigation, preparation and multidisciplinary reasoning"
+  ],
+  "515": [
+    "Leonardo da Vinci",
+    "History",
+    "Observation across art, anatomy and engineering"
+  ],
+  "530": [
+    "Beast",
+    "Marvel",
+    "Genetics, chemistry and mathematics"
+  ],
+  "550": [
+    "Isaac Newton",
+    "History",
+    "Mathematical abstraction and mechanics"
+  ],
+  "560": [
+    "Albert Einstein",
+    "History",
+    "Thought experiments and theoretical physics"
+  ],
+  "575": [
+    "John von Neumann",
+    "History",
+    "Mathematics, computation and game theory"
+  ],
+  "590": [
+    "Hank Pym",
+    "Marvel",
+    "Molecular science and artificial intelligence"
+  ],
+  "600": [
+    "Tony Stark",
+    "Marvel",
+    "Integration of robotics, energy and control systems"
+  ],
+  "620": [
+    "Lex Luthor",
+    "DC",
+    "Invention and long-range strategy"
+  ],
+  "640": [
+    "Bruce Banner",
+    "Marvel",
+    "Nuclear physics and radiation science"
+  ],
+  "660": [
+    "Black Panther",
+    "Marvel",
+    "Advanced technology and multidisciplinary science"
+  ],
+  "675": [
+    "Professor X",
+    "Marvel",
+    "Genetics, psychology and cognition"
+  ],
+  "690": [
+    "Doctor Doom",
+    "Marvel",
+    "Science, engineering and mystical knowledge"
+  ],
+  "710": [
+    "Mister Terrific",
+    "DC",
+    "Breadth across scientific fields"
+  ],
+  "725": [
+    "Reed Richards",
+    "Marvel",
+    "Dimensional physics and invention"
+  ],
+  "740": [
+    "Valeria Richards",
+    "Marvel",
+    "Abstract reasoning and scientific intuition"
+  ],
+  "750": [
+    "Amadeus Cho",
+    "Marvel",
+    "Rapid mathematical modelling"
+  ],
+  "760": [
+    "The Thinker",
+    "DC",
+    "Computational reasoning"
+  ],
+  "775": [
+    "Metron",
+    "DC",
+    "Pursuit of cosmic knowledge"
+  ],
+  "790": [
+    "Ultron",
+    "Marvel",
+    "Machine learning and self-improvement"
+  ],
+  "800": [
+    "Brainiac 5",
+    "DC",
+    "Advanced analytical intelligence"
+  ],
+  "815": [
+    "Kang the Conqueror",
+    "Marvel",
+    "Temporal engineering and historical strategy"
+  ],
+  "830": [
+    "Brainiac",
+    "DC",
+    "Processing knowledge across civilizations"
+  ],
+  "845": [
+    "Thanos",
+    "Marvel",
+    "Cosmic science and long-term strategy"
+  ],
+  "860": [
+    "Rick Sanchez",
+    "Rick and Morty",
+    "Interdimensional engineering"
+  ],
+  "875": [
+    "The High Evolutionary",
+    "Marvel",
+    "Genetic engineering and directed evolution"
+  ],
+  "890": [
+    "The Maker",
+    "Marvel",
+    "Scientific innovation and manipulation"
+  ],
+  "900": [
+    "Doctor Manhattan",
+    "Watchmen",
+    "Nonlinear time perception and physical insight"
+  ],
+  "910": [
+    "The Watcher",
+    "Marvel",
+    "Comparing civilizations across history"
+  ],
+  "920": [
+    "Galactus",
+    "Marvel",
+    "Cosmic knowledge and energy systems"
+  ],
+  "930": [
+    "The Grandmaster",
+    "Marvel",
+    "Probability and strategy"
+  ],
+  "940": [
+    "The Worldmind",
+    "Marvel",
+    "Collective intelligence of a civilization"
+  ],
+  "950": [
+    "The Anti-Monitor",
+    "DC",
+    "Reasoning across universes"
+  ],
+  "960": [
+    "Eternity",
+    "Marvel",
+    "Universal consciousness"
+  ],
+  "970": [
+    "The Living Tribunal",
+    "Marvel",
+    "Multiversal judgement"
+  ],
+  "980": [
+    "The Beyonder",
+    "Marvel",
+    "Reasoning beyond conventional reality"
+  ],
+  "990": [
+    "Lucifer Morningstar",
+    "DC / Vertigo",
+    "Metaphysical reasoning and foresight"
+  ],
+  "995": [
+    "The Presence",
+    "DC",
+    "Supreme cosmic awareness"
+  ],
+  "999": [
+    "The One Above All",
+    "Marvel",
+    "Fictional omniscience"
+  ],
+  "1000": [
+    "The Ultimate Mind",
+    "Exercise Tracker original",
+    "Hypothetical intelligence without intellectual limits"
+  ]
+}

@@ -88,4 +88,4 @@ Deployment copies any local database and uploads without overwriting existing re
 
 Open **Statistics** to see your level, total XP and the distance to the next threshold. Explore the graph, pin a level and review credited exercises or level history. **Exercise counts** retains the original count chart. The [learning path guide](AI/LEARNING_PATH.md) covers navigation and scoring.
 
-**My collection** in Statistics opens the local field guide. Discover 900 Earth species and 100 fictional creatures while practicing. See the [collection guide](AI/COLLECTION.md) for screenshots, attribution, migration, recovery and offline verification.
+**My collection** in Statistics has two tabs. The same practice earns 1,000 creatures and 1,000 characters. Zombie is available from the start as a prologue. The [character collection guide](AI/INTELLECTUAL_UNIVERSE.md) explains search, the 72 available portraits, the missing artwork and offline verification. See the [collection guide](AI/COLLECTION.md) for screenshots, attribution, migration, recovery and offline verification.

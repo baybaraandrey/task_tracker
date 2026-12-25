@@ -1,0 +1,1151 @@
+{
+  "1": {
+    "alt": "John Tenniel’s illustration of White Rabbit",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.44,
+      0.35,
+      0.78
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice02a.gif",
+    "license": "Public domain",
+    "portrait": "1-384.webp",
+    "sha256": "a19cb851c26ae8f978b2d4443737ecba6e16dbcd75c0e186a826de6c152febca",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice02",
+    "thumb": "1-96.webp"
+  },
+  "2": {
+    "alt": "John Tenniel’s illustration of Bill the Lizard",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.5,
+      0.26,
+      0.99
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice13a.gif",
+    "license": "Public domain",
+    "portrait": "2-384.webp",
+    "sha256": "97718c26e1997ac1920eec60f1aa5722d5f74f6e1361a71a8c7a5f0cc0fa6e43",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice13",
+    "thumb": "2-96.webp"
+  },
+  "3": {
+    "alt": "John Tenniel’s illustration of The Mouse",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.78,
+      0.43,
+      0.47
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice08a.gif",
+    "license": "Public domain",
+    "portrait": "3-384.webp",
+    "sha256": "efe7cc90455b69397903f99a19a17fbfe152c9280ac805c0ec007bd4d7db81f7",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice08",
+    "thumb": "3-96.webp"
+  },
+  "4": {
+    "alt": "John Tenniel’s illustration of Fish-Footman",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.65,
+      0.4,
+      0.42
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice20a.gif",
+    "license": "Public domain",
+    "portrait": "4-384.webp",
+    "sha256": "cb4c701812d53ac96a5682c566185929613ab233086a3d19c8b1bf6060c75450",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice20",
+    "thumb": "4-96.webp"
+  },
+  "5": {
+    "alt": "John Tenniel’s illustration of Gryphon",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.37,
+      0.52,
+      0.76
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice33a.gif",
+    "license": "Public domain",
+    "portrait": "5-384.webp",
+    "sha256": "58689f3caaece9498098d5757042a574e7fc1fc917cb66240e74518281643913",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice33",
+    "thumb": "5-96.webp"
+  },
+  "6": {
+    "alt": "John Tenniel’s illustration of Dodo",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.59,
+      0.4,
+      0.59
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice09a.gif",
+    "license": "Public domain",
+    "portrait": "6-384.webp",
+    "sha256": "c4fb66a8ac86b9f58e01f39c1029809c0754acb299f4b343ba388b23f4fb7377",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice09",
+    "thumb": "6-96.webp"
+  },
+  "7": {
+    "alt": "John Tenniel’s illustration of March Hare",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.32,
+      0.38,
+      0.48
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice27a.gif",
+    "license": "Public domain",
+    "portrait": "7-384.webp",
+    "sha256": "ec44a4edb822c9f96ba0a4c4a949e8adc3fce6f02946ee68155ee8acd70410dc",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice27",
+    "thumb": "7-96.webp"
+  },
+  "8": {
+    "alt": "John Tenniel’s illustration of Mad Hatter",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.51,
+      0.39,
+      0.81
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice26a.gif",
+    "license": "Public domain",
+    "portrait": "8-384.webp",
+    "sha256": "83d7ac49a2981758112b5d0d5767a4159c0077d0650745ca72f49f66bd1f02ec",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice26",
+    "thumb": "8-96.webp"
+  },
+  "9": {
+    "alt": "John Tenniel’s illustration of Cheshire Cat",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.7,
+      0.19,
+      0.52
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice23a.gif",
+    "license": "Public domain",
+    "portrait": "9-384.webp",
+    "sha256": "17b06d5287adafc35e866e67ce81f7c8d1a1fcadb6a89f027e34e3e23f5fc975",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice23",
+    "thumb": "9-96.webp"
+  },
+  "11": {
+    "alt": "John Tenniel’s illustration of King of Hearts",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.3,
+      0.25,
+      0.48
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice41a.gif",
+    "license": "Public domain",
+    "portrait": "11-384.webp",
+    "sha256": "23428c109565290adea744f9df411d18c0f8b2465b0ae8c03be0fd32b0162df6",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice41",
+    "thumb": "11-96.webp"
+  },
+  "12": {
+    "alt": "John Tenniel’s illustration of Queen of Hearts",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.25,
+      0.36,
+      0.42
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice29a.gif",
+    "license": "Public domain",
+    "portrait": "12-384.webp",
+    "sha256": "19cbd6243a9c5f7f3c23a2f3d04bb89bba648cfff59a4530b8b44c2a198d2b86",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice29",
+    "thumb": "12-96.webp"
+  },
+  "13": {
+    "alt": "John Tenniel’s illustration of Mock Turtle",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.68,
+      0.26,
+      0.54
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice34a.gif",
+    "license": "Public domain",
+    "portrait": "13-384.webp",
+    "sha256": "24017d76b9d2e043a6d9407e92ced9c4ac118a2c612b8f530fe8e12f503e6f51",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice34",
+    "thumb": "13-96.webp"
+  },
+  "14": {
+    "alt": "John Tenniel’s illustration of Duchess",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.65,
+      0.39,
+      0.58
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice32a.gif",
+    "license": "Public domain",
+    "portrait": "14-384.webp",
+    "sha256": "b39700e58fd496139471111da4eb3d1e2cad3fddca03255a3d830ed48bb008be",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice32",
+    "thumb": "14-96.webp"
+  },
+  "15": {
+    "alt": "John Tenniel’s illustration of Caterpillar",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.36,
+      0.28,
+      0.64
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice15a.gif",
+    "license": "Public domain",
+    "portrait": "15-384.webp",
+    "sha256": "1829e0bf84f1d79cbf2cb18e90ad481cbb014af00a6371c010790a7b79e481f7",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice15",
+    "thumb": "15-96.webp"
+  },
+  "16": {
+    "alt": "John Tenniel’s illustration of Alice",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "John Tenniel",
+    "crop": [
+      0.55,
+      0.27,
+      0.65
+    ],
+    "download": "https://www.gutenberg.org/files/114/114-h/images/alice04a.gif",
+    "license": "Public domain",
+    "portrait": "16-384.webp",
+    "sha256": "25783f7ca6e0f4625a6c3a8477428654c9f4d96fe6a46a8edbafa4a85bdf9888",
+    "source": "https://www.gutenberg.org/files/114/114-h/114-h.htm#alice04",
+    "thumb": "16-96.webp"
+  },
+  "356": {
+    "alt": "Portrait of Joseph Fourier",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Julien-Léopold Boilly",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Fourier2_-_restoration1.jpg/500px-Fourier2_-_restoration1.jpg",
+    "license": "Public domain",
+    "portrait": "356-384.webp",
+    "sha256": "01bb6885fd305c765f48a760ee40a16718211e795b4c94e7af83503647a4b5cc",
+    "source": "https://commons.wikimedia.org/wiki/File:Fourier2_-_restoration1.jpg",
+    "thumb": "356-96.webp"
+  },
+  "357": {
+    "alt": "Portrait of Ada Lovelace",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Antoine Claudet",
+    "crop": [
+      0.5,
+      0.35,
+      0.84
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png",
+    "license": "Public domain",
+    "portrait": "357-384.webp",
+    "sha256": "79b218905e9acb10efc3a2e781261f7dccbb00466790761642e9e0b9dec50eb0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png",
+    "thumb": "357-96.webp"
+  },
+  "367": {
+    "alt": "Portrait of Carl Linnaeus",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Alexander Roslin",
+    "crop": [
+      0.46,
+      0.34,
+      0.73
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Carl_von_Linn%C3%A9%2C_1707-1778%2C_botanist%2C_professor_%28Alexander_Roslin%29_-_Nationalmuseum_-_15723_%28cropped%29.tif/lossy-page1-250px-Carl_von_Linn%C3%A9%2C_1707-1778%2C_botanist%2C_professor_%28Alexander_Roslin%29_-_Nationalmuseum_-_15723_%28cropped%29.tif.jpg",
+    "license": "Public domain",
+    "portrait": "367-384.webp",
+    "sha256": "c2dd70d2c73708a6d32c9a034f1506b0b0059586d470d223360276954b086411",
+    "source": "https://commons.wikimedia.org/wiki/File:Carl_von_Linn%C3%A9%2C_1707-1778%2C_botanist%2C_professor_%28Alexander_Roslin%29_-_Nationalmuseum_-_15723_%28cropped%29.tif",
+    "thumb": "367-96.webp"
+  },
+  "376": {
+    "alt": "Portrait of Benjamin Franklin",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Joseph-Siffred Duplessis",
+    "crop": [
+      0.43,
+      0.36,
+      0.76
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg/500px-Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg",
+    "license": "Public domain",
+    "portrait": "376-384.webp",
+    "sha256": "b81e8c63d4c4129da8764322b9d6a8b99802aa56a7713be365eeddc05f6b6ae7",
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg",
+    "thumb": "376-96.webp"
+  },
+  "378": {
+    "alt": "Portrait of Isambard Kingdom Brunel",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Robert Howlett",
+    "crop": [
+      0.5,
+      0.32,
+      0.42
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Robert_Howlett_%28Isambard_Kingdom_Brunel_Standing_Before_the_Launching_Chains_of_the_Great_Eastern%29%2C_The_Metropolitan_Museum_of_Art_-_restoration1.jpg/250px-Robert_Howlett_%28Isambard_Kingdom_Brunel_Standing_Before_the_Launching_Chains_of_the_Great_Eastern%29%2C_The_Metropolitan_Museum_of_Art_-_restoration1.jpg",
+    "license": "Public domain",
+    "portrait": "378-384.webp",
+    "sha256": "710412502a69d3476f8aaa9f009cfe154dcc77248f661024dfde8ca187d73ccf",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Howlett_%28Isambard_Kingdom_Brunel_Standing_Before_the_Launching_Chains_of_the_Great_Eastern%29%2C_The_Metropolitan_Museum_of_Art_-_restoration1.jpg",
+    "thumb": "378-96.webp"
+  },
+  "391": {
+    "alt": "Portrait of André-Marie Ampère",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Ambroise Tardieu",
+    "crop": [
+      0.52,
+      0.42,
+      0.78
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Ampere_Andre_1825.jpg",
+    "license": "Public domain",
+    "portrait": "391-384.webp",
+    "sha256": "6a2d0966904d76cf172654e5d9f6f2ab9c73e678f1727772f01072c60977a884",
+    "source": "https://commons.wikimedia.org/wiki/File:Ampere_Andre_1825.jpg",
+    "thumb": "391-96.webp"
+  },
+  "396": {
+    "alt": "Portrait of Johannes Kepler",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "August Köhler",
+    "crop": [
+      0.45,
+      0.22,
+      0.54
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/74/JKepler.jpg",
+    "license": "Public domain",
+    "portrait": "396-384.webp",
+    "sha256": "d95258d8ba4105076f3c790dc27a07b37dc076eecdcd862187fd9f5270d0c16d",
+    "source": "https://commons.wikimedia.org/wiki/File:JKepler.jpg",
+    "thumb": "396-96.webp"
+  },
+  "400": {
+    "alt": "Illustration of Sherlock Holmes",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Sidney Paget",
+    "crop": [
+      0.51,
+      0.34,
+      0.85
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Sherlock_Holmes_Portrait_Paget.jpg/250px-Sherlock_Holmes_Portrait_Paget.jpg",
+    "license": "Public domain",
+    "portrait": "400-384.webp",
+    "sha256": "4d89a3e7f76f2849ba1fd280d534f807e873ad13ec2fb90bef9a617c62d7a727",
+    "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_Portrait_Paget.jpg",
+    "thumb": "400-96.webp"
+  },
+  "403": {
+    "alt": "Portrait of Louis Braille",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Henri Thiriat",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg/500px-Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg",
+    "license": "Public domain",
+    "portrait": "403-384.webp",
+    "sha256": "9ec579d45510d12c100b5e6075f7ab280683b58051b1582194e767fa8b3c9581",
+    "source": "https://commons.wikimedia.org/wiki/File:Engraving_of_Louis_Braille_by_Henri_Thiriat_%28cropped%29.jpg",
+    "thumb": "403-96.webp"
+  },
+  "411": {
+    "alt": "Portrait of William Herschel",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Lemuel Francis Abbott",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/William_Herschel01.jpg/500px-William_Herschel01.jpg",
+    "license": "Public domain",
+    "portrait": "411-384.webp",
+    "sha256": "25bafc3707b92445719ecbf12030f0451e775ffd8952de76b6a8ee89c575ab83",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Herschel01.jpg",
+    "thumb": "411-96.webp"
+  },
+  "412": {
+    "alt": "Portrait of Michael Faraday",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown photographer",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Michael_Faraday_sitting_crop.jpg",
+    "license": "Public domain",
+    "portrait": "412-384.webp",
+    "sha256": "bb911a99b80377a41ddde329d972a7a644cf4d87609b637dd22411ec1deac92c",
+    "source": "https://commons.wikimedia.org/wiki/File:Michael_Faraday_sitting_crop.jpg",
+    "thumb": "412-96.webp"
+  },
+  "421": {
+    "alt": "Portrait of Florence Nightingale",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Henry Hering",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Florence_Nightingale_%28H_Hering_NPG_x82368%29.jpg",
+    "license": "Public domain",
+    "portrait": "421-384.webp",
+    "sha256": "8641093be23ca4b8c1da18c8304b96c75f2f23342ae2f9d43c7737ea46354003",
+    "source": "https://commons.wikimedia.org/wiki/File:Florence_Nightingale_%28H_Hering_NPG_x82368%29.jpg",
+    "thumb": "421-96.webp"
+  },
+  "425": {
+    "alt": "Portrait of John Snow",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown photographer",
+    "crop": [
+      0.53,
+      0.26,
+      0.7
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/cc/John_Snow.jpg",
+    "license": "Public domain",
+    "portrait": "425-384.webp",
+    "sha256": "e28659a8718b0a6af9e5837cdd081c9107ae3cf2b0c65e3a4c090ac6df3364dd",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Snow.jpg",
+    "thumb": "425-96.webp"
+  },
+  "428": {
+    "alt": "Portrait of Caroline Herschel",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Melchior Gommar Tieleman",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/1829_Melchior_Gommar_Tieleman%2C_%C3%96lgem%C3%A4lde_Caroline_Herschel_Hannover.tif/lossy-page1-250px-1829_Melchior_Gommar_Tieleman%2C_%C3%96lgem%C3%A4lde_Caroline_Herschel_Hannover.tif.jpg",
+    "license": "Public domain",
+    "portrait": "428-384.webp",
+    "sha256": "f774ae623cdd3ddf1a4e414f211608fa9934974aea21834ee07ed1518ebc9431",
+    "source": "https://commons.wikimedia.org/wiki/File:1829_Melchior_Gommar_Tieleman%2C_%C3%96lgem%C3%A4lde_Caroline_Herschel_Hannover.tif",
+    "thumb": "428-96.webp"
+  },
+  "430": {
+    "alt": "Portrait of George Stephenson",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown, Project Gutenberg 13103",
+    "crop": [
+      0.5,
+      0.43,
+      0.72
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/George_Stephenson_-_Project_Gutenberg_etext_13103.jpg/250px-George_Stephenson_-_Project_Gutenberg_etext_13103.jpg",
+    "license": "Public domain",
+    "portrait": "430-384.webp",
+    "sha256": "02f999e8c871fc0dd14c2d98001ef51bab411145301be9b9ec2dea3d639461f4",
+    "source": "https://commons.wikimedia.org/wiki/File:George_Stephenson_-_Project_Gutenberg_etext_13103.jpg",
+    "thumb": "430-96.webp"
+  },
+  "431": {
+    "alt": "Portrait of Nicolaus Copernicus",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Nikolaus_Kopernikus_MOT.jpg",
+    "license": "Public domain",
+    "portrait": "431-384.webp",
+    "sha256": "6ecab7c0bf16e3478a98e593afb7a64907228739e5c2a3c697aee67aeba7beab",
+    "source": "https://commons.wikimedia.org/wiki/File:Nikolaus_Kopernikus_MOT.jpg",
+    "thumb": "431-96.webp"
+  },
+  "444": {
+    "alt": "Illustration of John Watson",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Sidney Paget",
+    "crop": [
+      0.26,
+      0.21,
+      0.4
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Sherlock_Holmes_%26_Watson_-_The_Greek_Interpreter_-_Sidney_Paget.jpg/250px-Sherlock_Holmes_%26_Watson_-_The_Greek_Interpreter_-_Sidney_Paget.jpg",
+    "license": "Public domain",
+    "portrait": "444-384.webp",
+    "sha256": "27ccd44dd8904fe98aa9a040442937628bee15bfa8e642c04dc1ba091d351974",
+    "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_%26_Watson_-_The_Greek_Interpreter_-_Sidney_Paget.jpg",
+    "thumb": "444-96.webp"
+  },
+  "447": {
+    "alt": "Portrait of James Watt",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Carl Frederik von Breda",
+    "crop": [
+      0.58,
+      0.34,
+      0.58
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/15/Watt_James_von_Breda.jpg",
+    "license": "Public domain",
+    "portrait": "447-384.webp",
+    "sha256": "b73e0d5190fd7c322ae3cacf7d2173d5b57c8dac9c8902e7a8d58fc27c19beed",
+    "source": "https://commons.wikimedia.org/wiki/File:Watt_James_von_Breda.jpg",
+    "thumb": "447-96.webp"
+  },
+  "452": {
+    "alt": "Portrait of Antoine Lavoisier",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Jacques-Louis David",
+    "crop": [
+      0.51,
+      0.36,
+      0.84
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d8/David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%292.jpg",
+    "license": "Public domain",
+    "portrait": "452-384.webp",
+    "sha256": "a7f4107695a619ca9445adef3f1ce02a99e6f9abaf1ed3b61f71605dc4cd69c6",
+    "source": "https://commons.wikimedia.org/wiki/File:David_-_Portrait_of_Monsieur_Lavoisier_%28cropped%292.jpg",
+    "thumb": "452-96.webp"
+  },
+  "465": {
+    "alt": "Portrait of Galileo Galilei",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Justus Sustermans",
+    "crop": [
+      0.5,
+      0.25,
+      0.61
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff",
+    "license": "Public domain",
+    "portrait": "465-384.webp",
+    "sha256": "2c2db6d5dcf5b3d2c7c06c2228b63bcbfb93e88266abd02cafda6d98ea305c29",
+    "source": "https://commons.wikimedia.org/wiki/File:Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff",
+    "thumb": "465-96.webp"
+  },
+  "470": {
+    "alt": "Portrait of Samuel Morse",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Mathew Benjamin Brady",
+    "crop": [
+      0.48,
+      0.38,
+      0.76
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Samuel_Morse.jpg",
+    "license": "Public domain",
+    "portrait": "470-384.webp",
+    "sha256": "fb1ae3de29da2572e46cb9ea64cd12118bdf6c44218716df7643175fb29f2832",
+    "source": "https://commons.wikimedia.org/wiki/File:Samuel_Morse.jpg",
+    "thumb": "470-96.webp"
+  },
+  "473": {
+    "alt": "Illustration of Irene Adler",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "G. Da Fonseca",
+    "crop": [
+      0.45,
+      0.35,
+      0.63
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Doyle_-_Premi%C3%A8res_aventures_de_Sherlock_Holmes%2C_1913_-_figure-0120.jpg/250px-Doyle_-_Premi%C3%A8res_aventures_de_Sherlock_Holmes%2C_1913_-_figure-0120.jpg",
+    "license": "Public domain",
+    "portrait": "473-384.webp",
+    "sha256": "7b89ac8f3cd27f1d4a5e7b6e632daf225924d4d17b0b8a40fdc26b93f33907bd",
+    "source": "https://commons.wikimedia.org/wiki/File:Doyle_-_Premi%C3%A8res_aventures_de_Sherlock_Holmes%2C_1913_-_figure-0120.jpg",
+    "thumb": "473-96.webp"
+  },
+  "475": {
+    "alt": "Portrait of Nikola Tesla",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Napoleon Sarony",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/79/Tesla_circa_1890.jpeg",
+    "license": "Public domain",
+    "portrait": "475-384.webp",
+    "sha256": "d828b62b90f6d6a2645cfd9ce71f93bcc5d361cef8cf84efb983a6930d5304b3",
+    "source": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg",
+    "thumb": "475-96.webp"
+  },
+  "480": {
+    "alt": "Portrait of Alessandro Volta",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.43,
+      0.29,
+      0.61
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/52/Alessandro_Volta.jpeg",
+    "license": "Public domain",
+    "portrait": "480-384.webp",
+    "sha256": "7ef4f4b36d3d80595b3067aeab0a3c42766cb7c7874917652fb3a4ae08dc2569",
+    "source": "https://commons.wikimedia.org/wiki/File:Alessandro_Volta.jpeg",
+    "thumb": "480-96.webp"
+  },
+  "498": {
+    "alt": "Portrait of Blaise Pascal",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Anonymous, after a portrait by François II Quesnel",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Blaise_Pascal_Versailles%2C_circa_1690.JPG/500px-Blaise_Pascal_Versailles%2C_circa_1690.JPG",
+    "license": "Public domain",
+    "portrait": "498-384.webp",
+    "sha256": "85d6f1c8e9fd5f740872a287485e18ea0378791d6b652255e633cd60a114e0c0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles%2C_circa_1690.JPG",
+    "thumb": "498-96.webp"
+  },
+  "515": {
+    "alt": "Portrait of Leonardo da Vinci",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Attributed to Francesco Melzi",
+    "crop": [
+      0.45,
+      0.4,
+      0.91
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png/250px-Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png",
+    "license": "Public domain",
+    "portrait": "515-384.webp",
+    "sha256": "cf94e540325607d5b9bdf12724ca4cd8557ab8402113b43c7c662ebf76a060dc",
+    "source": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png",
+    "thumb": "515-96.webp"
+  },
+  "521": {
+    "alt": "Portrait of Gregor Mendel",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Gregor_Mendel_2.jpg",
+    "license": "Public domain",
+    "portrait": "521-384.webp",
+    "sha256": "a2575dbf4c6f414cce21bb0aee0c9f546733d9d8b032d9616c84ee5d312a1dc4",
+    "source": "https://commons.wikimedia.org/wiki/File:Gregor_Mendel_2.jpg",
+    "thumb": "521-96.webp"
+  },
+  "524": {
+    "alt": "Illustration of Inspector Lestrade",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Sidney Paget",
+    "crop": [
+      0.68,
+      0.36,
+      0.41
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg/250px-The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg",
+    "license": "Public domain",
+    "portrait": "524-384.webp",
+    "sha256": "ac7a7e4dd9ed117032ecfcfe09e1943e5531b7e133cec8c82627ea0942e03930",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Cardboard_Box_06_-_Lestrade.jpg",
+    "thumb": "524-96.webp"
+  },
+  "529": {
+    "alt": "Illustration of Mycroft Holmes",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Sidney Paget",
+    "crop": [
+      0.54,
+      0.19,
+      0.78
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Gree-02.jpg/250px-Gree-02.jpg",
+    "license": "Public domain",
+    "portrait": "529-384.webp",
+    "sha256": "39296c3614694b80a5c4d7a80da390cf83b925945bf3dad68ffb7260df8d0fc9",
+    "source": "https://commons.wikimedia.org/wiki/File:Gree-02.jpg",
+    "thumb": "529-96.webp"
+  },
+  "531": {
+    "alt": "Portrait of Charles Babbage",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.57,
+      0.33,
+      0.73
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Charles_Babbage_-_1860.jpg/500px-Charles_Babbage_-_1860.jpg",
+    "license": "Public domain",
+    "portrait": "531-384.webp",
+    "sha256": "ae2dc81af8d968cfcc40da2e19495e4fe43418c48764d05034de1c5cc270821f",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Babbage_-_1860.jpg",
+    "thumb": "531-96.webp"
+  },
+  "538": {
+    "alt": "Portrait of Robert Boyle",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Johann Kerseboom",
+    "crop": [
+      0.46,
+      0.35,
+      0.75
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Robert_Boyle_by_Johann_Kerseboom.jpg/250px-Robert_Boyle_by_Johann_Kerseboom.jpg",
+    "license": "Public domain",
+    "portrait": "538-384.webp",
+    "sha256": "1bfd34a1a3e272b54ebff12701468410c5e643859b8f096f688526d0a71ac515",
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Boyle_by_Johann_Kerseboom.jpg",
+    "thumb": "538-96.webp"
+  },
+  "541": {
+    "alt": "Portrait of Mary Anning",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Attributed to Mr. Grey",
+    "crop": [
+      0.38,
+      0.24,
+      0.39
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Mary_Anning_painting.jpg",
+    "license": "Public domain",
+    "portrait": "541-384.webp",
+    "sha256": "8d3aa2f5cca184ac1ac115cb4f203c21e044c941b79c137ad5d2a456c224c3a1",
+    "source": "https://commons.wikimedia.org/wiki/File:Mary_Anning_painting.jpg",
+    "thumb": "541-96.webp"
+  },
+  "546": {
+    "alt": "Portrait of Edward Jenner",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "James Northcote",
+    "crop": [
+      0.41,
+      0.31,
+      0.62
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/85/Edward_Jenner_by_James_Northcote.jpg",
+    "license": "Public domain",
+    "portrait": "546-384.webp",
+    "sha256": "232bf8aa8c13ff39cb3a4d72075b804538d89621d85eed7b7b499c45ef0ae199",
+    "source": "https://commons.wikimedia.org/wiki/File:Edward_Jenner_by_James_Northcote.jpg",
+    "thumb": "546-96.webp"
+  },
+  "547": {
+    "alt": "Illustration of Professor Moriarty",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Sidney Paget",
+    "crop": [
+      0.41,
+      0.23,
+      0.75
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_Adventure_of_the_Final_Problem_03.jpg/250px-The_Adventure_of_the_Final_Problem_03.jpg",
+    "license": "Public domain",
+    "portrait": "547-384.webp",
+    "sha256": "21ea63c0b7f31dbff4efcc66a8eb5da689dc8a87d97bd4af632357e658e66dd5",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Adventure_of_the_Final_Problem_03.jpg",
+    "thumb": "547-96.webp"
+  },
+  "550": {
+    "alt": "Portrait of Isaac Newton",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Godfrey Kneller",
+    "crop": [
+      0.55,
+      0.25,
+      0.57
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg",
+    "license": "Public domain",
+    "portrait": "550-384.webp",
+    "sha256": "a40a238df1bb2accc788447c87e455f1ab5149ac202a2da06407cfbf17e17b9b",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg",
+    "thumb": "550-96.webp"
+  },
+  "559": {
+    "alt": "Portrait of Charles Darwin",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Henry Maull and John Fox, crop by Beao",
+    "crop": [
+      0.57,
+      0.28,
+      0.63
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Charles_Darwin_seated_crop.jpg",
+    "license": "Public domain",
+    "portrait": "559-384.webp",
+    "sha256": "08e67679abbeec69d81a5f70cc49d1422ecefde3e215b45f8e90c056368656a3",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg",
+    "thumb": "559-96.webp"
+  },
+  "560": {
+    "alt": "Portrait of Albert Einstein",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Oren Jack Turner",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/500px-Albert_Einstein_Head_cleaned.jpg",
+    "license": "Public domain",
+    "portrait": "560-384.webp",
+    "sha256": "1445fb93f6f084d780fbe2b21fa0d8245c1c42fcccba0185375d591c185c0d54",
+    "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+    "thumb": "560-96.webp"
+  },
+  "570": {
+    "alt": "Portrait of Leonhard Euler",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Jakob Emanuel Handmann",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Leonhard_Euler_-_Jakob_Emanuel_Handmann_%28Kunstmuseum_Basel%29.jpg/250px-Leonhard_Euler_-_Jakob_Emanuel_Handmann_%28Kunstmuseum_Basel%29.jpg",
+    "license": "Public domain",
+    "portrait": "570-384.webp",
+    "sha256": "8d4740031409a1ae04a055eb85baca2f1def17afa22c33e0337903f2902f013e",
+    "source": "https://commons.wikimedia.org/wiki/File:Leonhard_Euler_-_Jakob_Emanuel_Handmann_%28Kunstmuseum_Basel%29.jpg",
+    "thumb": "570-96.webp"
+  },
+  "575": {
+    "alt": "Portrait of John von Neumann",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Los Alamos National Laboratory",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/JohnvonNeumann-LosAlamos.gif/250px-JohnvonNeumann-LosAlamos.gif",
+    "license": "LANL attribution",
+    "notice": "Unless otherwise indicated, this information has been authored by an employee or employees of the Los Alamos National Security, LLC (LANS), operator of the Los Alamos National Laboratory under Contract No. DE-AC52-06NA25396 with the U.S. Department of Energy. The U.S. Government has rights to use, reproduce, and distribute this information. The public may copy and use this information without charge, provided that this Notice and any statement of authorship are reproduced on all copies. Neither the Government nor LANS makes any warranty, express or implied, or assumes any liability or responsibility for the use of this information.",
+    "portrait": "575-384.webp",
+    "sha256": "e632e925dc85b5b27c5d9d8b6e7bb64c486ac60cb825730b9d6cb8dc3c20a307",
+    "source": "https://commons.wikimedia.org/wiki/File:JohnvonNeumann-LosAlamos.gif",
+    "thumb": "575-96.webp"
+  },
+  "584": {
+    "alt": "Portrait of Emmy Noether",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown photographer",
+    "crop": [
+      0.51,
+      0.24,
+      0.56
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Emmy_Noether_%283x4_cropped%29.jpg/500px-Emmy_Noether_%283x4_cropped%29.jpg",
+    "license": "Public domain",
+    "portrait": "584-384.webp",
+    "sha256": "21a68b4e5971cada257216e312b2b72058428e107767d352b8148bd72ffbbb53",
+    "source": "https://commons.wikimedia.org/wiki/File:Emmy_Noether_%283x4_cropped%29.jpg",
+    "thumb": "584-96.webp"
+  },
+  "589": {
+    "alt": "Portrait of Niels Bohr",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "AB Lagrelius & Westphal (American Institute of Physics credit)",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Niels_Bohr.jpg",
+    "license": "Public domain",
+    "portrait": "589-384.webp",
+    "sha256": "9893643bfe6c4386e5f01d0d5b17c439db471ade610eeb015d69077fee6998db",
+    "source": "https://commons.wikimedia.org/wiki/File:Niels_Bohr.jpg",
+    "thumb": "589-96.webp"
+  },
+  "632": {
+    "alt": "Portrait of Émilie du Châtelet",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Maurice Quentin de La Tour",
+    "crop": [
+      0.49,
+      0.32,
+      0.69
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Emilie_Chatelet_portrait_by_Latour.jpg",
+    "license": "Public domain",
+    "portrait": "632-384.webp",
+    "sha256": "85ec73d4047dc1b8b958aac648965d12aa1861acb68f295eb2a54583178dbc53",
+    "source": "https://commons.wikimedia.org/wiki/File:Emilie_Chatelet_portrait_by_Latour.jpg",
+    "thumb": "632-96.webp"
+  },
+  "635": {
+    "alt": "Portrait of Georg Cantor",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Georg_Cantor_%28Portr%C3%A4t%29.jpg/500px-Georg_Cantor_%28Portr%C3%A4t%29.jpg",
+    "license": "Public domain",
+    "portrait": "635-384.webp",
+    "sha256": "9a3db265b4e840da01619a0915eb66d0a4c1a17bcad54125c01e654716eecd11",
+    "source": "https://commons.wikimedia.org/wiki/File:Georg_Cantor_%28Portr%C3%A4t%29.jpg",
+    "thumb": "635-96.webp"
+  },
+  "638": {
+    "alt": "Portrait of Ernest Rutherford",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Bain News Service, restored by Bammesk",
+    "crop": [
+      0.51,
+      0.36,
+      0.82
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg/250px-Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg",
+    "license": "Public domain",
+    "portrait": "638-384.webp",
+    "sha256": "0e636cabebecd1937b1a0018cf172591c3df9981e2751a7845a8600f2c00323d",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_Ernest_Rutherford_LCCN2014716719_-_restoration1.jpg",
+    "thumb": "638-96.webp"
+  },
+  "648": {
+    "alt": "Portrait of David Hilbert",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Hilbert.jpg/500px-Hilbert.jpg",
+    "license": "Public domain",
+    "portrait": "648-384.webp",
+    "sha256": "3fb8bec8eb98d87596395044cd445eabc35c8b1309f6bc96ccd66ec541f42b06",
+    "source": "https://commons.wikimedia.org/wiki/File:Hilbert.jpg",
+    "thumb": "648-96.webp"
+  },
+  "654": {
+    "alt": "Portrait of Carl Friedrich Gauss",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Christian Albrecht Jensen",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Carl_Friedrich_Gauss_1840_by_Jensen.jpg/500px-Carl_Friedrich_Gauss_1840_by_Jensen.jpg",
+    "license": "Public domain",
+    "portrait": "654-384.webp",
+    "sha256": "ccd23295b19cb5c80df2617d67b4892ac0cbdb5c3eac6572ba2693ab17c11ab6",
+    "source": "https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg",
+    "thumb": "654-96.webp"
+  },
+  "655": {
+    "alt": "Portrait of Dmitri Mendeleev",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown photographer",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/af/Dmitri_Mendeleev.jpg",
+    "license": "Public domain",
+    "portrait": "655-384.webp",
+    "sha256": "22b9fdff0446c5e719c93cb9261a21a78cb5cfec3cfae64305677bf8d7d151c3",
+    "source": "https://commons.wikimedia.org/wiki/File:Dmitri_Mendeleev.jpg",
+    "thumb": "655-96.webp"
+  },
+  "661": {
+    "alt": "Portrait of Pierre Curie",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Mme P. Curie, per source record",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Pierre_Curie_by_Dujardin_c1906.jpg/500px-Pierre_Curie_by_Dujardin_c1906.jpg",
+    "license": "Public domain",
+    "portrait": "661-384.webp",
+    "sha256": "1ef83c834b3b77944e11315a35049bcd87c22be7f803b2e748a323d7ebdaabae",
+    "source": "https://commons.wikimedia.org/wiki/File:Pierre_Curie_by_Dujardin_c1906.jpg",
+    "thumb": "661-96.webp"
+  },
+  "683": {
+    "alt": "Portrait of Bernhard Riemann",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown photographer",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/82/Georg_Friedrich_Bernhard_Riemann.jpeg",
+    "license": "Public domain",
+    "portrait": "683-384.webp",
+    "sha256": "945240277e351b4deacc64e0a8e0cbb5c8398a5d13ae322eafb55bfae91cabc6",
+    "source": "https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg",
+    "thumb": "683-96.webp"
+  },
+  "686": {
+    "alt": "Portrait of Ludwig Boltzmann",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Boltzmann2_%28signature_cropped_out%29.jpg/250px-Boltzmann2_%28signature_cropped_out%29.jpg",
+    "license": "Public domain",
+    "portrait": "686-384.webp",
+    "sha256": "b106631b41b9f2c5f1f4995e0b6b366f916338b3f5ecdfd2ea60e3a92745521a",
+    "source": "https://commons.wikimedia.org/wiki/File:Boltzmann2_%28signature_cropped_out%29.jpg",
+    "thumb": "686-96.webp"
+  },
+  "687": {
+    "alt": "Portrait of Marie Curie",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Henri Manuel",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Marie_Curie_c._1920s.jpg",
+    "license": "Public domain",
+    "portrait": "687-384.webp",
+    "sha256": "e2d0ebdf6206e466aeed357feea2f5790b5cdb17158ee6da9345b7d64405d9ee",
+    "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg",
+    "thumb": "687-96.webp"
+  },
+  "721": {
+    "alt": "Portrait of James Clerk Maxwell",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b0/James-Clerk-Maxwell-1831-1879.jpg",
+    "license": "Public domain",
+    "portrait": "721-384.webp",
+    "sha256": "7aa7e7ff61c76817c97ccba07bfe9fa239380a7adb34e99e59f08b001215cf25",
+    "source": "https://commons.wikimedia.org/wiki/File:James-Clerk-Maxwell-1831-1879.jpg",
+    "thumb": "721-96.webp"
+  },
+  "723": {
+    "alt": "Portrait of Louis Pasteur",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Paul Nadar",
+    "crop": [
+      0.48,
+      0.34,
+      0.71
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg/500px-Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg",
+    "license": "Public domain",
+    "portrait": "723-384.webp",
+    "sha256": "6d946f18fbe5f49637179d0374c65762a6a0a044b0d741ff24aad228b98cbf39",
+    "source": "https://commons.wikimedia.org/wiki/File:Louis_Pasteur%2C_foto_av_Paul_Nadar%2C_Crisco_edit.jpg",
+    "thumb": "723-96.webp"
+  },
+  "735": {
+    "alt": "Portrait of Henri Poincaré",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/PSM_V82_D416_Henri_Poincare.png/250px-PSM_V82_D416_Henri_Poincare.png",
+    "license": "Public domain",
+    "portrait": "735-384.webp",
+    "sha256": "5fd46190c1a0e4a4221756e73568c1338669582b44d8b73a546519ec39ca3dd0",
+    "source": "https://commons.wikimedia.org/wiki/File:PSM_V82_D416_Henri_Poincare.png",
+    "thumb": "735-96.webp"
+  },
+  "736": {
+    "alt": "Portrait of Joseph Lister",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "Unknown artist",
+    "crop": [
+      0.5,
+      0.38,
+      1
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Joseph_Lister_1902.jpg",
+    "license": "Public domain",
+    "portrait": "736-384.webp",
+    "sha256": "66f168c50024af2eb7ee923a105305a0b4178812445fc385ee4c8335464128e3",
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Lister_1902.jpg",
+    "thumb": "736-96.webp"
+  },
+  "744": {
+    "alt": "Portrait of Alfred Russel Wallace",
+    "changes": "Square portrait crop and two WebP renditions",
+    "creator": "London Stereoscopic and Photographic Company",
+    "crop": [
+      0.58,
+      0.32,
+      0.65
+    ],
+    "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Alfred-Russel-Wallace-c1895.jpg/500px-Alfred-Russel-Wallace-c1895.jpg",
+    "license": "Public domain",
+    "portrait": "744-384.webp",
+    "sha256": "16d3ab88c3eb55bc81077e7e2763c31b178d3844796fffa600289e2dd2d25556",
+    "source": "https://commons.wikimedia.org/wiki/File:Alfred-Russel-Wallace-c1895.jpg",
+    "thumb": "744-96.webp"
+  },
+  "1000": {
+    "alt": "Translucent face of blue orbital paths around a golden geometric core",
+    "changes": "Resized to two WebP renditions",
+    "creator": "Exercise Tracker · OpenAI ImageGen",
+    "crop": null,
+    "download": "",
+    "license": "Original generated illustration for this project",
+    "portrait": "1000-384.webp",
+    "sha256": "857dfc0f90dd7621a9c72a37c99ae7725272faa822124ed3b600bd5df0f84036",
+    "source": "Exercise Tracker · tools/minds/ultimate-mind.txt",
+    "thumb": "1000-96.webp"
+  }
+}

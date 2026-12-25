@@ -57,7 +57,7 @@ window.addEventListener("load", async () => {
     check(cards.querySelector("strong").textContent === current, "earned");
     check(cards.querySelectorAll(".specimen").length === (next ? 2 : 1), "card count");
     if (next) check(cards.lastElementChild.querySelector("strong").textContent === next, "next");
-    else check(!document.body.innerText.includes("1,001") && !q("[data-inspect='1001']"), "cap");
+    else check(!document.body.innerText.includes("Level 1,001") && !q("[data-inspect='1001']"), "cap");
     const marker = q("#here");
     const low = +q("#low").textContent.slice(1);
     const high = +q("#high").textContent.slice(1);
@@ -71,7 +71,7 @@ window.addEventListener("load", async () => {
     }
     if (state === "existing") {
       check(q("progress").value > .888 && q("progress").value < .889, "bar");
-      check(q("#threshold").textContent.includes("305 XP") && q("#threshold").textContent.includes("5 XP to go"), "remaining");
+      check(q("#threshold").textContent.includes("305 XP") && q(".path-head.muted").textContent.includes("5 XP to level 9"), "remaining");
       q("#counted").open = true;
       q("#counted").ontoggle();
       check(q("#counted").textContent.includes("2.7-1") && !q("#counted").textContent.includes("2.7-2"), "actual work");

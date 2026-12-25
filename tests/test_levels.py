@@ -129,7 +129,8 @@ def test_saved_profile_and_minimal_payload(client):
     for expected in ("40 / 45 XP", "88.9%", "5 XP to level 9", "Hermit crab", "Mantis shrimp",
                      "Last solve +10 XP", "Level history", "Already counted"):
         assert expected in page
-    assert "2.7-2" not in page and "2.7-3" not in page
+    assert "2.7-2" in page and "2.7-3" not in page
+    assert page.count('id="continue" href="/exercises/31"') == 1
     data = chart(client)
     assert data["current"] == 8 and data["xp"] == 300
     assert data["position"] == pytest.approx(8 + 40/45)

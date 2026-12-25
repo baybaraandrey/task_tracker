@@ -3,10 +3,12 @@
 {% block head %}
 {% if guide and guide.following %}
 <link rel="preload" as="image" href="{{ url_for('static', filename='creatures/'+guide.following.thumb) }}">
+{% set art = guide.characters[guide.following.level].art %}
+{% if art %}<link rel="preload" as="image" href="{{ url_for('static', filename='minds/'+art.thumb) }}">{% endif %}
 {% endif %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css', v=4) }}">
-<script defer src="{{ url_for('static', filename='js/collection.js', v=4) }}"></script>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/path.css', v=4) }}">{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css', v=5) }}">
+<script defer src="{{ url_for('static', filename='js/collection.js', v=5) }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/path.css', v=5) }}">{% endblock %}
 {% block content %}
 <div class="page-heading">
   <div><p class="eyebrow">Practice analytics</p><h1>Statistics</h1></div>
@@ -61,7 +63,7 @@
   {% endif %}
 </section>
 <script defer src="{{ url_for('static', filename='js/learning-curve.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/path.js', v=4) }}"></script>
+<script defer src="{{ url_for('static', filename='js/path.js', v=5) }}"></script>
 
 <section class="panel activity-panel">
   <div class="section-heading">

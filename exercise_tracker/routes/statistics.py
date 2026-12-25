@@ -6,7 +6,7 @@ from flask import Blueprint, abort, jsonify, current_app, flash, redirect, rende
 from sqlalchemy import case, func
 
 from .. import db
-from ..levels import collection, schema
+from ..levels import collection, minds, schema
 from ..levels.progress import learning_path
 from ..levels.scoring import CAP
 from ..models import Book, Chapter, Exercise, Subject
@@ -180,7 +180,7 @@ def index():
 
     return render_template(
         "statistics/index.html",
-        path=path, guide=collection.guide(path), award=collection.announcement(),
+        practice=next_practice(path), path=path, guide=collection.guide(path), award=collection.announcement(),
         curve=curve,
         total=total,
         solved=solved,
@@ -209,6 +209,8 @@ def index():
 def portrait(n):
     if not 1 <= n <= len(collection.catalog()):
         abort(404)
+    if request.args.get("pair"):
+        return jsonify(creature=collection.creature(n), character=minds.card(n, compact=True))
     return jsonify(collection.creature(n))
 
 
@@ -216,3 +218,43 @@ def portrait(n):
 def gallery():
     return jsonify([{key: item[key] for key in ("level", "name", "thumb", "alt")}
                     for item in collection.catalog()])
+
+
+@bp.get("/characters")
+def characters():
+    return jsonify([minds.card(n, compact=True) for n in range(CAP + 1)])
+
+
+@bp.get("/characters/<int:n>")
+def character(n):
+    if n > CAP:
+        abort(404)
+    row = minds.card(n)
+    if n:
+        row["companion"] = collection.creature(n)["name"]
+    return jsonify(row)
+
+
+def next_practice(path):
+    """Resume the latest chapter first, following the library order and actual credit weights."""
+    last = path["last"]
+    gap = path.get("next_gap", 0)
+    # Even the smallest award is 10 XP. One extra row suffices at the cap.
+    rows = db.session.execute(db.text("""
+        SELECT e.id, e.identifier, coalesce(b.short_title,b.title) book, coalesce(c.xp,w.xp) xp
+        FROM exercise e JOIN chapter h ON e.chapter_id=h.id JOIN book b ON b.id=h.book_id
+        JOIN practice_weight w ON w.exercise_id=e.id
+        LEFT JOIN practice_credit c ON c.exercise_id=e.id
+        WHERE e.solved=0
+        ORDER BY (h.id=:chapter) DESC, (b.id=(SELECT book_id FROM chapter WHERE id=:chapter)) DESC,
+                 b.sort_order,b.title,b.id,h.sort_order,h.id,e.sort_order,e.id LIMIT :limit
+    """), {"chapter": last.chapter_id if last else None, "limit": max(1, (gap+9)//10)}).all()
+    if not rows:
+        return None
+    count = total = 0
+    for row in rows:
+        count += 1
+        total += row.xp
+        if total >= gap:
+            break
+    return dict(exercise=rows[0], remaining=count if gap and total >= gap else None)

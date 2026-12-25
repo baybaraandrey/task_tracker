@@ -101,7 +101,7 @@
     dot("inspecting", goal.xp, n);
     byId("inspecting").hidden ||= n === target || goal.xp === xp;
     put("level-title", "Level " + fmt(n));
-    put("threshold", threshold(n));
+    put("threshold", n === current + 1 ? fmt(goal.xp) + " XP" : threshold(n));
     byId("pin").value = n;
     byId("pin").hidden = n <= current;
     counted.open = false;

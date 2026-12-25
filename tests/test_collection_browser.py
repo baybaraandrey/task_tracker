@@ -36,10 +36,10 @@ window.addEventListener("load", async () => {
     }
     check(matchMedia("(prefers-reduced-motion: reduce)").matches, "motion");
     check(!performance.getEntriesByType("resource").some(r => r.name.endsWith("/statistics/creatures")), "eager");
-    check(q("#gallery").childElementCount === 0 && document.images.length <= 4, "bounded");
+    check(q("#gallery").childElementCount === 0 && document.images.length <= 6, "bounded");
     check(q(".guide-strip").textContent.includes("Hermit crab"), "current");
     check(q("#field-note").textContent.includes("Mantis shrimp"), "next");
-    check(q("#threshold").textContent.includes("15 XP to go"), "gap");
+    check(q(".path-head.muted").textContent.includes("15 XP to level 9"), "gap");
     if (scene === "gallery") {
       q(".theme-toggle").click();
       q("#open-guide").click();

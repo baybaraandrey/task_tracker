@@ -10,6 +10,17 @@
       <progress max="1" value="{{ p.position-p.level }}" aria-label="Progress to next level"></progress>
       <div class="path-head muted"><strong>{{ p.next_gap }} XP to level {{ "{:,}".format(p.next_level) }}</strong><span>{{ p.within }} / {{ p.interval }} XP · {{ "%.1f"|format((p.position-p.level)*100) }}%</span></div>
       {% else %}<p>Path complete · Additional XP still counts.</p>{% endif %}
+      {% if practice or p.last %}<div class="resume-study path-head">
+        {% if practice %}
+        <span>{{ practice.exercise.book }} · {{ practice.exercise.identifier }}
+          {% if practice.remaining %}<small> · {{ practice.remaining }} {{ 'exercise' if practice.remaining == 1 else 'exercises' }} to level {{ p.next_level }}</small>{% endif %}
+        </span>
+        <a class="button small" id="continue" href="{{ url_for('exercises.detail', exercise_id=practice.exercise.id) }}">Continue</a>
+        {% elif p.last %}
+        <span>All solved · Review {{ p.last.identifier }}</span>
+        <a class="button small" id="continue" href="{{ url_for('exercises.detail', exercise_id=p.last.id) }}">Continue</a>
+        {% endif %}
+      </div>{% endif %}
       <div class="path-plot" id="plot">
         <span id="high"></span><span id="low"></span>
         <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
@@ -43,7 +54,7 @@
           </form>
         </div>
         <p id="threshold" aria-live="polite"></p>
-        <section id="field-note" aria-label="Selected creature" aria-live="polite"></section>
+        <section id="field-note" aria-label="Selected reward" aria-live="polite"></section>
         <details id="counted" hidden><summary>Already counted</summary><div></div></details>
       </div>
       {% if p.goal %}

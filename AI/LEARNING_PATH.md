@@ -1,8 +1,10 @@
 # Learning path guide
 
-Open **Statistics → Learning path** to see the current level, weighted XP, progress to the next threshold and both creature cards. **Overview** shows all 1,000 levels. The solid line shows earned progress and the dashed line marks future thresholds.
+Open **Statistics → Learning path** to see the current level, weighted XP, progress to the next threshold and the current and next reward pairs. **Overview** shows all 1,000 levels. The solid line shows earned progress and the dashed line marks future thresholds.
 
 [Desktop screenshot](screenshots/v4/desktop.png) · [Narrow screenshot](screenshots/v4/mobile.png)
+
+See [paired rewards](screenshots/minds/paired.png) for the current layout. The screenshots above show the earlier creature-only dashboard.
 
 ## Explore levels
 
@@ -10,7 +12,7 @@ Open **Statistics → Learning path** to see the current level, weighted XP, pro
 - **Pin goal** saves a selected future level. **Unpin** returns the default selection to the next level. Looking ahead never changes XP or discovers a creature.
 - **Already counted** lists the exercises contributing to the selected interval. If a solve crossed a boundary, the detail shows how much of that award fell inside the interval.
 - **Last solve** opens the latest dated exercise. **Level history** displays recorded end-of-day levels, including corrections, with undated opening credit listed separately.
-- **My collection** opens the [field guide](COLLECTION.md). Discoveries persist after a correction even if the active level goes down. Level 1,000 ends the collection. Additional solves still earn XP.
+- **My collection** opens the [field guide](COLLECTION.md) and [character gallery](INTELLECTUAL_UNIVERSE.md). Discoveries persist after a correction even if the active level goes down. Level 1,000 ends the collection. Additional solves still earn XP.
 
 ## Scores and history
 
