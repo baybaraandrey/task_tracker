@@ -21,21 +21,13 @@ def position(xp):
     return current + (max(0, xp) - base) / (THRESHOLDS[current] - base)
 
 
-def targets(xp, earned, planned):
-    """Index each threshold in a single ordered sequence of awards.
-
-    A solve crossing a boundary contributes to both adjacent intervals.
-    """
-    history = list(accumulate(earned))
-    future = list(accumulate(planned, initial=xp))
-    assert sum(earned) == xp
-    totals = history + future[1:]
+def targets(awards):
+    """Map each level interval to the credits it contains, including partial awards."""
+    history = list(accumulate(awards))
+    xp = history[-1] if history else 0
     result = []
     for i, threshold in enumerate(THRESHOLDS):
-        gap = max(0, threshold - xp)
-        first = bisect_right(totals, THRESHOLDS[i-1]) if i else 0
-        stop = min(len(totals), bisect_left(totals, threshold) + 1) if i else 0
-        result.append(dict(xp=threshold, gap=gap, first=first, stop=stop,
-                           count=bisect_left(future, threshold) if threshold <= future[-1] else None,
-                           short=max(0, threshold - future[-1])))
+        first = bisect_right(history, THRESHOLDS[i-1]) if i else 0
+        stop = min(len(history), bisect_left(history, threshold) + 1) if i else 0
+        result.append(dict(xp=threshold, gap=max(0, threshold - xp), first=first, stop=stop))
     return result

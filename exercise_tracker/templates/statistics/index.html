@@ -4,9 +4,9 @@
 {% if guide and guide.following %}
 <link rel="preload" as="image" href="{{ url_for('static', filename='creatures/'+guide.following.thumb) }}">
 {% endif %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css') }}">
-<script defer src="{{ url_for('static', filename='js/collection.js') }}"></script>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/path.css') }}">{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css', v=4) }}">
+<script defer src="{{ url_for('static', filename='js/collection.js', v=4) }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/path.css', v=4) }}">{% endblock %}
 {% block content %}
 <div class="page-heading">
   <div><p class="eyebrow">Practice analytics</p><h1>Statistics</h1></div>
@@ -61,7 +61,7 @@
   {% endif %}
 </section>
 <script defer src="{{ url_for('static', filename='js/learning-curve.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/path.js', v=3) }}"></script>
+<script defer src="{{ url_for('static', filename='js/path.js', v=4) }}"></script>
 
 <section class="panel activity-panel">
   <div class="section-heading">

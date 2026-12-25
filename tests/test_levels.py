@@ -1,7 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 import json
-import re
 from threading import Barrier
 
 import pytest
@@ -9,8 +8,6 @@ from flask_migrate import upgrade, downgrade
 
 from exercise_tracker import create_app, db
 from exercise_tracker.levels import schema
-from exercise_tracker.levels.metadata import digest, inputs, suggest, validate
-from exercise_tracker.levels.planning import benchmark_error, benchmark_template, catalog, sample
 from exercise_tracker.levels.scoring import THRESHOLDS, level, position, targets
 from exercise_tracker.models import Book, Chapter, Exercise, Subject
 
@@ -24,6 +21,17 @@ def library(size=6):
     db.session.add(subject)
     db.session.commit()
     return chapter
+
+
+def stewart():
+    book = Book(title="Calculus Early Transcendentals", author="James Stewart", edition="7",
+                subject=Subject(name="Mathematics", slug="math"))
+    chapter = Chapter(book=book, number="2", title="Limits and Derivatives")
+    for i, name in enumerate([f"2.6-{k}" for k in range(27)] + ["2.7-54", "2.7-53", "2.7-1", "2.7-2", "2.7-3"]):
+        chapter.exercises.append(Exercise(identifier=name, solved=i < 29, sort_order=i,
+                                          solved_at=datetime(2025, 1, 1)+timedelta(hours=i) if i < 29 else None))
+    db.session.add(book)
+    db.session.commit()
 
 
 def chart(client):
@@ -50,56 +58,47 @@ def test_thresholds():
     earned = [10]*22 + [15]*4
     assert sum(earned) == 280 and level(280) == 8
     assert position(280) == pytest.approx(8+20/45)
-    plan = targets(280, earned, [15]*5)
-    assert (plan[8]["count"], plan[9]["count"]) == (2, 5)
-    assert level(355) == 10 and targets(280, earned, [10]*8)[9]["count"] == 8
-    assert targets(280, earned, [10, 14])[8]["short"] == 1
+    levels = targets(earned)
+    assert levels[8] == dict(xp=305, gap=25, first=24, stop=26)
+    assert levels[9] == dict(xp=351, gap=71, first=26, stop=26)
+    assert level(355) == 10
 
 
-def test_credit_lifecycle_and_audit(client):
-    c = library()
-    assert client.post("/statistics/weights/1", data={"xp": "15", "reason": "Method selection"}).status_code == 302
-    assert client.post("/statistics/override/1", data={"xp": "20", "reason": "Model"}).status_code == 302
-    assert post(client, 1).status_code == 302
+def test_saved_weights_and_credit_lifecycle(client):
+    chapter = library()
+    db.session.execute(schema.chapters.insert().values(
+        chapter_id=chapter.id, xp=15, reason="Existing", source="manual", details={}, locked=True))
+    db.session.execute(schema.overrides.insert().values(exercise_id=1, xp=20, reason="Existing"))
+    db.session.commit()
+    post(client, 1)
     post(client, 1)
     assert chart(client)["xp"] == 20
-    client.post("/statistics/override/1", data={"xp": ""})
+    db.session.execute(schema.overrides.delete())
+    db.session.commit()
     post(client, 1, False)
-    assert chart(client)["xp"] == 0
-    assert chart(client)["records"][0][-1] == 20
+    assert chart(client)["xp"] == 0 and not chart(client)["records"]
     post(client, 1)
     assert chart(client)["xp"] == 20
     assert [r.kind for r in db.session.execute(schema.events.select())] == ["solve", "reverse", "restore"]
-    url = "/statistics/revalue"
-
-    def token():
-        return re.search('name="token" value="([^"]+)"', client.get(url).text)[1]
-
-    old = token()
-    assert client.post(url, data={"token": old}).status_code == 400
-    assert client.post(url, data={"token": old, "confirm": "yes"}).status_code == 302
-    assert chart(client)["xp"] == 15
-    assert client.post(url, data={"token": old, "confirm": "yes"}).status_code == 400
-    client.post(url, data={"token": token(), "undo": "1"})
-    assert chart(client)["xp"] == 20 and db.session.get(Exercise, 1).solution_text == "preserve"
+    post(client, 2)
+    assert chart(client)["xp"] == 35
+    assert db.session.get(Exercise, 1).solution_text == "preserve"
     schema.verify(db.session.connection())
-    db.session.delete(c)
+    db.session.delete(chapter)
     db.session.commit()
     assert chart(client)["xp"] == 0
 
 
-def test_routes_and_pinned_goal(client):
-    c = library()
-    empty = Book(title=c.book.title, subject=c.book.subject)
-    db.session.add(empty)
-    db.session.commit()
+def test_pinned_goal(client):
+    library()
     post(client, 1)
-    assert client.post("/statistics/plan", data={"scope": f"book:{empty.id}", "pace": 3}).status_code == 302
-    result = chart(client)
-    assert result["possible"] == 1 and result["levels"][1]["short"] == 15
-    assert result["xp"] == 10 and len(result["records"]) == 1
-    client.post("/statistics/plan", data={"scope": "mixed", "subjects": ["subject:1"], "pace": 3})
-    assert chart(client)["levels"][1]["count"] == 2
+    for form in ({"scope": "all", "pace": "4"}, {"goal": "1001"}, {"goal": "NaN"}):
+        assert client.post("/statistics/plan", data=form).status_code == 400
+    client.post("/statistics/plan", data={"goal": 1000})
+    assert chart(client)["target"] == 1000
+    assert chart(client)["xp"] == 10
+    client.post("/statistics/plan", data={"goal": ""})
+    assert chart(client)["target"] == 2
     client.post("/statistics/plan", data={"goal": 2})
     post(client, 2)
     post(client, 3)
@@ -116,51 +115,53 @@ def test_empty_undated_and_exhausted(client):
     db.session.commit()
     assert db.session.execute(schema.events.select()).one().kind == "opening"
     assert chart(client)["xp"] == 10
-    assert "No exercises left here" in client.get("/statistics").text
+    assert chart(client)["timeline"] == {"opening": 10, "points": []}
+    assert "Undated opening credit" in client.get("/statistics").text
 
 
-def test_suggestion_review_and_invalid_input(client):
+def test_saved_profile_and_minimal_payload(client):
+    stewart()
+    db.session.execute(db.text("UPDATE practice_settings SET scope='removed', pace=99, benchmark='stale'"))
+    db.session.execute(schema.preferences.insert().values(learner=1, interest="marine"))
+    db.session.commit()
+    post(client, 30)
+    page = client.get("/statistics").text
+    for expected in ("40 / 45 XP", "88.9%", "5 XP to level 9", "Hermit crab", "Mantis shrimp",
+                     "Last solve +10 XP", "Level history", "Already counted"):
+        assert expected in page
+    assert "2.7-2" not in page and "2.7-3" not in page
+    data = chart(client)
+    assert data["current"] == 8 and data["xp"] == 300
+    assert data["position"] == pytest.approx(8 + 40/45)
+    assert set(data) == {"levels", "current", "xp", "position", "target", "records", "labels", "today", "timeline"}
+    assert set(data["timeline"]) == {"points", "opening"}
+    assert data["levels"][8] == dict(xp=305, gap=5, first=26, stop=30)
+    assert len(data["records"]) == 30
+    assert db.session.execute(db.text("SELECT scope,pace,benchmark FROM practice_settings")).one() == (
+        "removed", 99, "stale")
+    assert db.session.scalar(db.select(schema.preferences.c.interest)) == "marine"
+    result = client.post("/exercises/31", data={"solved":"on"}, follow_redirects=True)
+    assert "Exercise 2.7-2 added 10 XP and took you to level 9" in result.text
+    assert "310 XP" in result.text and "41 XP to level 10" in result.text
+    assert "5 / 46 XP" in result.text and "Mantis shrimp" in result.text
+    for text in ("Continue with", "exercise left", "Route short", "effort", "estimate"):
+        assert text not in result.text
+    for _ in range(2):
+        assert chart(client)["current"] == 9 and chart(client)["xp"] == 310
+        assert "Octopus" in client.get("/statistics").text
+
+
+def test_retired_controls_and_endpoints(client):
     library()
-    item = catalog()[1]
-    payload = inputs(item)
-    suggestion = suggest(json.dumps(payload))
-    assert client.get("/statistics/weights").status_code == 200
-    assert client.get("/statistics/weights/export").json["chapters"] == [payload]
-    preview = client.post("/statistics/weights/review", data={"id": "1"})
-    assert "Accept selected" in preview.text and not catalog()[1]["xp"]
-    for invalid in ({"weight_tenths": 31}, {"weight_tenths": 1.1}, {"skills": ["fake"]},
-                    {"chapter_id": 9}, {"check": "<script>"}, {"reason": "a"*301}):
-        with pytest.raises(ValueError):
-            validate([dict(suggestion, **invalid)], catalog())
-    with pytest.raises(ValueError):
-        validate([suggestion, suggestion], catalog())
-    data = {"accept": "1", "model": "local-v1", "item-1": json.dumps(suggestion), "hash-1": digest(payload)}
-    assert client.post("/statistics/weights/apply", data=data).status_code == 302
-    assert catalog()[1]["locked"]
-    assert client.post("/statistics/weights/apply", data=data).status_code == 400
-    assert not client.get("/statistics/weights/export").json["chapters"]
-
-
-def test_benchmark_and_activity_windows(client):
-    today = date(2026, 12, 21)
-    template = benchmark_template("all", today, "UTC")
-    data = dict(template, cohort="Calculus learners", source="Class summary", sample_size=20, mean=3)
-    assert benchmark_error(data, template) is None
-    for bad in ({"sample_size": 19}, {"includes_inactive_weeks": False}, {"excludes_self": False},
-                {"mean": float("nan")}, {"scope": "book:1"}, {"end": "2024-01-01"}):
-        assert benchmark_error(dict(data, **bad), template)
-    assert sample([], today)["rates"] is None
-    counts = sample([today-timedelta(days=i) for i in (1, 15, 22, 29)], today)
-    assert counts["weeks"] == [1, 0, 1, 1, 1, 0, 0, 0]
-    assert counts["rates"] and counts["recent"] == .75 and counts["prior"] == .25
-    assert "Peer average unavailable" in client.get("/statistics").text
-    assert client.post("/statistics/benchmark", data={"data": "[]"}).status_code == 400
-    data.update(benchmark_template("all", date.today(), "UTC"))
-    data.update(cohort="Study group", source="Group totals", sample_size=20, mean=3)
-    assert client.post("/statistics/benchmark", data={"data": json.dumps(data)}).status_code == 302
-    assert "Peer mean 3" in client.get("/statistics").text
-    client.post("/statistics/benchmark", data={"clear": ""})
-    assert "Peer average unavailable" in client.get("/statistics").text
+    page = client.get("/statistics").text
+    for text in ("Browse questions", "Compare with adults", "Try this", "solves/week", "Week plan",
+                 "planned pace", "How this works", "Continue with", "Route reaches", "challenge",
+                 "Next exercises", "lesson", "benchmark", "scenario", "What changed", "effort"):
+        assert text.lower() not in page.lower()
+    for path in ("assessment", "benchmark", "weights", "weights/export", "weights/apply",
+                 "weights/review", "weights/1", "override/1", "revalue", "lesson/1:9.5", "interest"):
+        for method in (client.get, client.post):
+            assert method("/statistics/"+path).status_code == 404
 
 
 def file_app(tmp_path):
@@ -210,31 +211,7 @@ def test_concurrent_saves(tmp_path):
         schema.verify(db.session.connection())
 
 
-def test_provider_is_explicit_cached_and_fails_closed(app, client):
-    library()
-    calls = []
-
-    def provider(request, timeout):
-        calls.append(request)
-        return [request["example"]]
-
-    app.config.update(EFFORT_PROVIDER=provider, EFFORT_MODEL="fixture")
-    client.get("/statistics")
-    assert not calls
-    for _ in range(2):
-        assert client.post("/statistics/weights/review", data={"provider": "yes"}).status_code == 200
-    assert len(calls) == 1
-    assert set(calls[0]["chapters"][0]) == {"chapter_id", "subject", "book", "edition", "number", "title"}
-
-    def unavailable(request, timeout):
-        raise TimeoutError("Private service error")
-    app.config["EFFORT_PROVIDER"] = unavailable
-    response = client.post("/statistics/weights/review", data={"provider": "yes"})
-    assert response.status_code == 400 and "Private service" not in response.text
-    assert not catalog()[1]["xp"]
-
-
-def test_real_progression_and_stable_route(client):
+def test_real_progression_and_stable_awards(client):
     chapter = library(31)
     for exercise in chapter.exercises[22:]:
         db.session.execute(schema.overrides.insert().values(exercise_id=exercise.id, xp=15, reason="Multistep"))
@@ -245,33 +222,13 @@ def test_real_progression_and_stable_route(client):
     assert chart(client)["xp"] == 280
     db.session.add(Book(title="Another book", subject=chapter.book.subject))
     db.session.commit()
-    client.post("/statistics/plan", data={"scope": "chapter:1", "pace": 2})
-    plan = chart(client)
-    assert plan["xp"] == 280 and plan["levels"][8]["count"] == 2
-    assert plan["levels"][9]["count"] == 5
+    assert chart(client)["xp"] == 280 and chart(client)["levels"][8]["gap"] == 25
     for key in [27, 28]:
         post(client, key)
     assert chart(client)["current"] == 9
     for key in [29, 30, 31]:
         post(client, key)
     assert chart(client)["xp"] == 355 and chart(client)["current"] == 10
-
-
-def test_route_topics_and_plan_do_not_cross_scopes(client):
-    c = library()
-    other = Subject(name="Engineering", slug="engineering")
-    b = Book(title=c.book.title, subject=other)
-    ch = Chapter(book=b, number="9", title="Torsion")
-    db.session.add(Exercise(chapter=ch, identifier="9.5-0"))
-    db.session.commit()
-    client.post("/statistics/plan", data={"scope": f"book:{b.id}", "pace": 5})
-    data = chart(client)
-    assert len(data["records"]) == 1
-    assert "shaft" in next(iter(data["topics"].values()))["application"]
-    assert data["levels"][1]["short"] == 15
-    db.session.delete(b)
-    db.session.commit()
-    assert chart(client)["records"] == []
 
 
 def test_history_keeps_calendar_gaps_and_timezone(app, client):

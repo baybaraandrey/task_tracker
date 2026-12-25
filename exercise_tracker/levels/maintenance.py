@@ -4,9 +4,7 @@ import click
 import sqlalchemy as sa
 
 from .. import db
-from .schema import install, verify, remove
-from .lessons import preferences, edits, milestones
-from .research import attempts
+from .schema import install, verify, remove, preferences, edits, milestones, attempts
 from . import discovery
 
 

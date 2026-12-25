@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Exercise {{ exercise.identifier }} · Exercise Tracker{% endblock %}
 {% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css') }}">
-<script defer src="{{ url_for('static', filename='js/collection.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css', v=4) }}">
+<script defer src="{{ url_for('static', filename='js/collection.js', v=4) }}"></script>
 
 <script>
   window.MathJax = {
@@ -22,17 +22,9 @@
 <div class="panel practice-update">
   <strong>Level {{ progress.level }} · {{ progress.xp }} XP</strong>
   {% if progress.level < 1000 %}
-    {% set next = progress.chart.levels[progress.level] %}
-    · {{ next.gap }} XP to level {{ progress.next_level }}
-    {% if next.count %}· {{ next.count }} exercise{{ 's' if next.count != 1 }} left{% else %}· Route short by {{ next.short }} XP{% endif %}
-    · {{ progress.xp - progress.chart.levels[progress.level-1].xp }} / {{ next.xp - progress.chart.levels[progress.level-1].xp }} XP in this level
+    · {{ progress.next_gap }} XP to level {{ progress.next_level }}
+    · {{ progress.within }} / {{ progress.interval }} XP in this level
   {% else %}· Collection complete{% endif %}
-    {% if progress.route %}
-    {% set r = progress.route[0] %}
-    <p>{{ progress.next_lesson.title }}</p>
-    <a class="button small" href="{{ url_for('exercises.detail', exercise_id=r.id) }}">Continue with {{ r.identifier }} · +{{ r.xp }} XP</a>
-    {% endif %}
-
   <a href="{{ url_for('statistics.index', _anchor='learning-path') }}">View learning path</a>
 </div>
 {% endif %}
@@ -52,19 +44,6 @@
   <section class="editor-panel panel">
     <p class="eyebrow">{{ exercise.chapter.book.subject.name }} / {{ exercise.chapter.book.display_title }}</p><h1>Exercise {{ exercise.identifier }}</h1><p class="muted">{{ exercise.chapter.display_name }}</p>
     <label class="check-row"><input type="checkbox" name="solved" {{ 'checked' if exercise.solved }}><span>Mark as solved</span></label>
-    <details class="compact-details">
-      <summary>{{ weight.awarded or weight.xp }} XP · effort ×{{ (weight.awarded or weight.xp) / 10 }}</summary>
-      <p>{{ weight.previous_source or weight.source }} · {{ weight.previous_reason or weight.reason }}</p>
-      {% if weight.awarded %}<p>Saved award retained on recheck. Current estimate {{ weight.xp }} XP · {{ weight.source }} · {{ weight.reason }}</p>{% endif %}
-      <label>Exercise override
-        <select form="effort" name="xp"><option value="">Use chapter estimate</option>
-        {% for n in range(10,31) %}<option value="{{ n }}" {{ 'selected' if weight.source == 'exercise override' and weight.xp == n }}>×{{ n / 10 }} · {{ n }} XP</option>{% endfor %}</select>
-      </label>
-      <label>Reason <input form="effort" name="reason" maxlength="300" value="{{ weight.reason if weight.source == 'exercise override' }}"></label>
-      <button class="button small secondary" type="submit" form="effort">Save estimate</button>
-      <a href="{{ url_for('levels.weights', id=exercise.chapter_id) }}">Chapter effort</a>
-      <small>Save exercise changes first. This button only saves the estimate.</small>
-    </details>
     <div class="solution-label">
       <div class="solution-heading">
         <label for="solution-text">Solution / notes</label>
@@ -82,7 +61,6 @@
   </section>
 </div>
 </form>
-<form id="effort" method="post" action="{{ url_for('levels.override', key=exercise.id) }}"></form>
 {% for image in exercise.images %}<form id="delete-image-{{ image.id }}" method="post" action="{{ url_for('exercises.delete_image', image_id=image.id) }}" data-confirm="Delete this uploaded image?"></form>{% endfor %}
 <form id="delete-exercise" method="post" action="{{ url_for('exercises.delete', exercise_id=exercise.id) }}" data-confirm="Delete exercise {{ exercise.identifier }} and all saved content?"></form>
 {% endblock %}

@@ -1,5 +1,4 @@
 def register_blueprints(app):
-    from ..levels.views import bp as levels_bp
     from .books import bp as books_bp
     from .chapters import bp as chapters_bp
     from .dashboard import bp as dashboard_bp
@@ -17,4 +16,3 @@ def register_blueprints(app):
     app.register_blueprint(history_bp)
     app.register_blueprint(random_picker_bp)
     app.register_blueprint(statistics_bp)
-    app.register_blueprint(levels_bp)

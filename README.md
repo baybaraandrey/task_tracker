@@ -86,6 +86,6 @@ Deployment copies any local database and uploads without overwriting existing re
 
 ## Learning path
 
-Open **Statistics** to inspect your weighted practice level, choose a route, pin a target and continue with the next exercise. **Exercise counts** retains the original count chart. The [learning path guide](AI/LEARNING_PATH.md) covers scoring, migration, rollback, offline coefficient suggestions, optional provider configuration and aggregate benchmark imports.
+Open **Statistics** to see your level, total XP and the distance to the next threshold. Explore the graph, pin a level and review credited exercises or level history. **Exercise counts** retains the original count chart. The [learning path guide](AI/LEARNING_PATH.md) covers navigation and scoring.
 
 **My collection** in Statistics opens the local field guide. Discover 900 Earth species and 100 fictional creatures while practicing. See the [collection guide](AI/COLLECTION.md) for screenshots, attribution, migration, recovery and offline verification.

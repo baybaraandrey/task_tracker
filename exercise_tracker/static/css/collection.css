@@ -1,5 +1,6 @@
 .guide-strip, .guide-filters, #gallery { display:grid; gap:.6rem; }
-.guide-strip { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:.65rem; }
+.guide-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.specimen:only-child { grid-column:1/-1; }
 .portrait { object-fit:cover; border-radius:9px; flex:none; vertical-align:middle; }
 .specimen.link, #field-note, .discovery:not([hidden]) { display:flex; align-items:center; gap:.75rem; }
 .specimen.link { text-align:left; background:var(--subtle); padding:.45rem; border-radius:9px; }
@@ -39,7 +40,7 @@
 @media(max-width:480px) {
   .specimen.link { flex-direction:column; text-align:center; }
   .specimen strong { font-size:.92rem; }
-  .guide-strip { margin-top:.25rem; }
+
   #gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .discovery { flex-wrap:wrap; font-size:.85rem; }
 }

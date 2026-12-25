@@ -1,4 +1,4 @@
-"""Visual smoke tests against an isolated planner, without public network access."""
+"""Visual smoke tests against an isolated database, without public network access."""
 import os
 import shutil
 import subprocess
@@ -9,7 +9,7 @@ from flask import request
 from werkzeug.serving import make_server
 
 from exercise_tracker import db
-from test_learning_checks import stewart
+from test_levels import stewart
 from test_levels import file_app
 
 CHECKS = b"""
@@ -29,7 +29,7 @@ window.addEventListener("load", async () => {
     if (q("#award")) {
       check(q("#award").textContent.includes("Mantis shrimp"), "unlock");
       check(q(".practice-update").textContent.includes("5 / 46 XP"), "surplus");
-      check(q(".practice-update a").textContent.includes("2.7-3"), "continue");
+      check(q(".practice-update a").pathname === "/statistics", "level link");
       check(q("#dismiss-award") && q("#award img").naturalWidth, "portrait");
       document.title="GUIDE_OK";
       return;
@@ -39,8 +39,7 @@ window.addEventListener("load", async () => {
     check(q("#gallery").childElementCount === 0 && document.images.length <= 4, "bounded");
     check(q(".guide-strip").textContent.includes("Hermit crab"), "current");
     check(q("#field-note").textContent.includes("Mantis shrimp"), "next");
-    check(q("#actions a").pathname === "/exercises/30", "continue");
-    check(q("#actions a").getBoundingClientRect().width > 0, "visible");
+    check(q("#threshold").textContent.includes("15 XP to go"), "gap");
     if (scene === "gallery") {
       q(".theme-toggle").click();
       q("#open-guide").click();
@@ -81,7 +80,7 @@ window.addEventListener("load", async () => {
       const img = q("#field-note img");
       img.src = "/missing.webp";
       await settle(() => img.hidden);
-      check(q("#field-note").textContent.includes("unavailable") && q("#actions a"), "fallback");
+      check(q("#field-note").textContent.includes("unavailable") && q("#field-note").textContent.includes("Mantis shrimp"), "fallback");
     }
     check(!performance.getEntriesByType("resource").some(r => !r.name.startsWith(location.origin)), "external");
     check(document.documentElement.scrollWidth <= innerWidth, "overflow");

@@ -37,7 +37,27 @@ settings = table("practice_settings", C("id", I, primary_key=True), C("goal", I)
                  C("revision", I, nullable=False, server_default="0"))
 tables = [chapters, overrides, credits, events, settings]
 
-# This view is also used by the planner, manual preview and historical revaluation.
+# V2 tables remain mapped so upgrades, downgrades and saved profiles stay compatible.
+preferences = table("lesson_preferences", sa.Column("learner", sa.ForeignKey("practice_settings.id"), primary_key=True),
+                    sa.Column("interest", sa.Text, nullable=False))
+edits = table("lesson_content", sa.Column("chapter_id", sa.ForeignKey("chapter.id", ondelete="CASCADE"), primary_key=True),
+              sa.Column("section", sa.Text, primary_key=True), sa.Column("interest", sa.Text, primary_key=True),
+              sa.Column("fingerprint", sa.Text, primary_key=True), sa.Column("content", sa.JSON, nullable=False))
+milestones = table("practice_milestone", sa.Column("level", sa.Integer, primary_key=True),
+                   sa.Column("earned_at", sa.DateTime, nullable=False))
+
+attempts = table("assessment_attempt",
+                 sa.Column("id", sa.Integer, primary_key=True),
+                 sa.Column("learner", sa.ForeignKey("practice_settings.id", ondelete="CASCADE"), nullable=False),
+                 sa.Column("assessment", sa.Text, nullable=False), sa.Column("item", sa.Text, nullable=False),
+                 sa.Column("mode", sa.Text, nullable=False), sa.Column("score", sa.Integer, nullable=False),
+                 sa.Column("day", sa.Date, nullable=False),
+                 sa.CheckConstraint("score BETWEEN 0 AND 11"))
+sa.Index("single_first_attempt", attempts.c.learner, attempts.c.assessment, attempts.c.item,
+         unique=True, sqlite_where=attempts.c.mode == "first")
+
+
+# New solves still use the stored override, chapter weight or default award.
 VIEW = """CREATE VIEW IF NOT EXISTS practice_weight AS
 SELECT e.id exercise_id, coalesce(o.xp,c.xp,10) xp,
  CASE WHEN o.xp IS NOT NULL THEN 'exercise override'

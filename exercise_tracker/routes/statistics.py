@@ -2,13 +2,13 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from flask import Blueprint, abort, jsonify, current_app, flash, render_template
+from flask import Blueprint, abort, jsonify, current_app, flash, redirect, render_template, request, url_for
 from sqlalchemy import case, func
 
 from .. import db
-from ..levels.planning import plan
-from ..levels.views import settings
-from ..levels import collection, research, schema
+from ..levels import collection, schema
+from ..levels.progress import learning_path
+from ..levels.scoring import CAP
 from ..models import Book, Chapter, Exercise, Subject
 
 
@@ -115,20 +115,34 @@ def progress_rows(group_columns, query):
     return rows
 
 
+@bp.post("/plan")
+def pin():
+    raw = request.form.get("goal")
+    goal = request.form.get("goal", type=int) if raw != "" else 0
+    if goal is None or not 0 <= goal <= CAP:
+        abort(400)
+    db.session.execute(schema.settings.update().where(schema.settings.c.id == 1).values(
+        goal=goal or None, celebrated=None))
+    db.session.commit()
+    return redirect(url_for("statistics.index", _anchor="learning-path"))
+
+
 @bp.get("")
 def index():
     local_timezone = ZoneInfo(current_app.config.get("TIMEZONE", "UTC"))
     today = datetime.now(local_timezone).date()
-    config = settings()
-    path = plan(config, today, local_timezone)
+    prefs = schema.settings.c
+    config = db.session.execute(db.select(prefs.goal, prefs.celebrated).where(prefs.id == 1)).one()
+    path = learning_path(config.goal, today, local_timezone)
     if config.goal and config.goal <= path["level"] and config.celebrated != config.goal:
         result = db.session.execute(schema.settings.update().where(
             schema.settings.c.celebrated.is_(None), schema.settings.c.goal == config.goal
         ).values(celebrated=config.goal))
         db.session.commit()
         if result.rowcount:
-            flash(f"Goal reached! Level {config.goal} complete. Choose your next target.", "success")
-    curve, activity_counts = build_learning_curve(path["count_rows"], today, local_timezone)
+            flash(f"Goal reached! Level {config.goal} complete.", "success")
+    counts = db.session.execute(db.select(Exercise.created_at, Exercise.solved, Exercise.solved_at))
+    curve, activity_counts = build_learning_curve(counts, today, local_timezone)
     heatmap_days, month_labels, heatmap_start = build_heatmap(activity_counts, today)
     current_streak, longest_streak = calculate_streaks(activity_counts, today)
 
@@ -167,7 +181,6 @@ def index():
     return render_template(
         "statistics/index.html",
         path=path, guide=collection.guide(path), award=collection.announcement(),
-        comparisons=research.results(),
         curve=curve,
         total=total,
         solved=solved,

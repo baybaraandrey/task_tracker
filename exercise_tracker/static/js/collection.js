@@ -20,7 +20,7 @@
   if (el("dismiss-award")) {
     el("dismiss-award").onclick = () => {
       el("award").hidden = true;
-      document.querySelector(".practice-update .button, #actions a, #open-guide, [name=solved]")?.focus();
+      document.querySelector(".practice-update a, #open-guide, [name=solved]")?.focus();
     };
   }
 

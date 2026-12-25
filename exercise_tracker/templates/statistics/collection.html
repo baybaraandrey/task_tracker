@@ -6,8 +6,7 @@
       <span><small>{{ 'Current' if loop.first else 'Next' }} · L{{ "{:,}".format(item.level) }}{{ ' · Fiction' if item.level > 900 }}</small>
         <strong>{{ item.name }}</strong>
         {% if not loop.first %}
-          {% set target = p.chart.levels[p.level] %}
-          <small>{{ target.gap }} XP · {% if target.count %}{{ target.count }} exercise{{ 's' if target.count != 1 }}{% else %}Extend route{% endif %}</small>
+          <small>{{ p.next_gap }} XP to go</small>
         {% elif item.level == 1000 %}<small>Collection complete</small>{% endif %}
       </span>
     </button>

@@ -1,7 +1,6 @@
 """Separate self-reported assessment results and reviewed lesson content from XP."""
 from alembic import op
-from exercise_tracker.levels.lessons import edits, milestones, preferences
-from exercise_tracker.levels.research import attempts
+from exercise_tracker.levels.schema import attempts, edits, milestones, preferences
 
 revision = "c8ae41dc920b"
 down_revision = "72f97edbb9c1"

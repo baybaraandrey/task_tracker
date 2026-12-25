@@ -5,9 +5,8 @@ from sqlalchemy.exc import IntegrityError
 
 from .. import db
 from ..levels import collection, discovery
-from ..levels.lessons import milestones
-from ..levels.scoring import level
-from ..levels.views import current_plan, exercise_weight
+from ..levels.schema import credits, milestones
+from ..levels.progress import current_summary
 from ..models import Chapter, Exercise, ExerciseImage, utcnow
 from ..services.image_service import remove_image, save_image, validate_image
 
@@ -99,7 +98,7 @@ def detail(exercise_id):
             flash(str(exc), "error")
             previous, following = adjacent_exercises(exercise)
             return render_template(
-                "exercises/detail.html", exercise=exercise, weight=exercise_weight(exercise_id),
+                "exercises/detail.html", exercise=exercise,
                 previous=previous, following=following,
             ), 400
 
@@ -126,13 +125,13 @@ def detail(exercise_id):
             reached = None
             if newly_solved:
                 db.session.flush()
-                award = exercise_weight(exercise_id).awarded
-                balance = db.session.scalar(db.text("SELECT sum(xp) FROM practice_credit WHERE active"))
-                if level(balance) > previous_high:
+                award = db.session.scalar(db.select(credits.c.xp).where(credits.c.exercise_id == exercise_id))
+                current = current_summary()["level"]
+                if current > previous_high:
                     result = db.session.execute(milestones.insert().prefix_with("OR IGNORE").values(
-                        level=level(balance), earned_at=utcnow()))
+                        level=current, earned_at=utcnow()))
                     if result.rowcount:
-                        reached = level(balance)
+                        reached = current
             db.session.commit()
         except Exception:
             db.session.rollback()
@@ -153,10 +152,10 @@ def detail(exercise_id):
         return redirect(url_for("exercises.detail", exercise_id=exercise.id))
     previous, following = adjacent_exercises(exercise)
     return render_template(
-        "exercises/detail.html", exercise=exercise, weight=exercise_weight(exercise_id),
+        "exercises/detail.html", exercise=exercise,
         previous=previous, following=following,
         award=collection.announcement(),
-        progress=current_plan() if session.pop("recent_practice", None) == exercise_id else None,
+        progress=current_summary() if session.pop("recent_practice", None) == exercise_id else None,
     )
 
 

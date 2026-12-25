@@ -1,6 +1,5 @@
 """Offline release gates and transaction tests for the field guide."""
 import json
-import re
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 
@@ -13,7 +12,7 @@ from exercise_tracker.levels.scoring import THRESHOLDS, level
 from exercise_tracker.models import Exercise
 from tools.fieldguide import images
 from tools.fieldguide.validate import validate
-from test_learning_checks import stewart
+from test_levels import stewart
 from test_levels import chart, file_app, library, post
 
 
@@ -81,7 +80,6 @@ def test_correction_rebound_and_refresh(client):
     assert discovery.highest() == 1
     assert 'Jellyfish' in client.get('/statistics').text
     stewart()
-    assert chart(client)['timeline']['scenario'][-1] >= 9
     assert discovery.highest() == 8
     for key,expected in [(30,8),(31,9)]:
         post(client,key)
@@ -98,20 +96,14 @@ def test_correction_rebound_and_refresh(client):
     discovery.verify(db.session.connection())
 
 
-def test_jump_revalue_and_undo(client):
+def test_batch_discovers_every_intermediate_level(client):
     stewart()
-    client.post('/statistics/weights/1', data={'xp':'30','reason':'Multi-step problems'})
-    url = '/statistics/revalue'
-    def apply(**kwargs):
-        token = re.search('name="token" value="([^"]+)"', client.get(url).text)[1]
-        return client.post(url, data=dict(token=token, **kwargs), follow_redirects=True).text
-    top = level(870)
-    page = apply(confirm='yes')
-    assert f'{top-8} new discoveries' in page and f'Levels 9–{top}' in page
-    assert discovery.highest() == top
-    assert 'new discoveries' not in apply(undo='1')
-    assert discovery.highest() == top and chart(client)['current'] == 8
-    assert 'new discoveries' not in apply(confirm='yes')
+    db.session.execute(schema.credits.update().values(xp=30))
+    db.session.commit()
+    assert discovery.highest() == level(870)
+    db.session.execute(schema.credits.update().values(xp=10))
+    db.session.commit()
+    assert discovery.highest() == level(870) and chart(client)['current'] == 8
     discovery.verify(db.session.connection())
 
 

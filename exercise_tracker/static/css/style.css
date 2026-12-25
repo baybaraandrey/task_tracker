@@ -242,6 +242,4 @@ th { background: var(--subtle); font-size: .76rem; text-transform: uppercase; le
   .curve-readout time { width: 100%; }
   .curve-dates span:not(:first-child):not(:last-child) { display: none; }
 }
-.effort-row { margin-block: .55rem; overflow-wrap: anywhere; }
-.effort-row summary { cursor: pointer; }
-.practice-update { margin-bottom: 1rem; } .practice-update p { margin: .4rem 0; }
+.practice-update { margin-bottom: 1rem; }
