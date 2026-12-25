@@ -106,16 +106,6 @@ if (solutionEditor) {
     inactive.classList.remove("active");
     inactive.setAttribute("aria-pressed", "false");
   };
-  const renderSolution = () => {
-    const content = solutionEditor.value;
-    preview.textContent = content || "Nothing to preview yet.";
-    preview.classList.toggle("is-empty", !content);
-    if (window.MathJax && window.MathJax.typesetPromise) {
-      window.MathJax.typesetClear([preview]);
-      window.MathJax.typesetPromise([preview]).catch(() => {});
-    }
-  };
-
   editTab.addEventListener("click", () => {
     preview.hidden = true;
     solutionEditor.hidden = false;
@@ -123,9 +113,9 @@ if (solutionEditor) {
     solutionEditor.focus();
   });
   previewTab.addEventListener("click", () => {
-    renderSolution();
     solutionEditor.hidden = true;
     preview.hidden = false;
+    window.renderSolution(preview, solutionEditor.value);
     setActiveTab(previewTab, editTab);
   });
 }

@@ -1,0 +1,21 @@
+{% if exercise.images %}
+<section class="review-images">
+  <h2>Images</h2>
+  {% for image in exercise.images %}
+  <figure>
+    <button type="button" class="review-photo" aria-label="Enlarge {{ image.original_filename }}">
+      <img src="{{ url_for('exercises.image', filename=image.filename) }}" alt="Exercise {{ exercise.identifier }}, image {{ loop.index }}">
+    </button>
+    <figcaption>{{ image.original_filename }}</figcaption>
+  </figure>
+  {% endfor %}
+</section>
+{% endif %}
+{% if exercise.solution_text.strip() %}
+<section class="review-notes">
+  <h2>Solution / notes</h2>
+  <div class="solution-preview">{{ exercise.solution_text }}</div>
+</section>
+{% elif not exercise.images %}
+<p class="muted">No images or notes saved for this exercise.</p>
+{% endif %}

@@ -243,3 +243,9 @@ th { background: var(--subtle); font-size: .76rem; text-transform: uppercase; le
   .curve-dates span:not(:first-child):not(:last-child) { display: none; }
 }
 .practice-update { margin-bottom: 1rem; }
+.solution-preview:has(> *) { white-space:normal; overflow-wrap:anywhere; }
+.solution-preview > :first-child { margin-top:0; }
+.solution-preview > :last-child { margin-bottom:0; }
+.solution-preview pre, .solution-preview mjx-container[display="true"] { max-width:100%; overflow-x:auto; padding-block:.25rem; }
+.solution-preview pre { background:var(--subtle); padding:.65rem; }
+.solution-preview blockquote { margin-inline:0; padding-inline:.8rem; border-left:3px solid var(--line-dark); }

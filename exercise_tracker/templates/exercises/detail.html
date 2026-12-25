@@ -4,16 +4,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/collection.css', v=5) }}">
 <script defer src="{{ url_for('static', filename='js/collection.js', v=5) }}"></script>
 
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [["$", "$"], ["\\(", "\\)"]],
-      displayMath: [["$$", "$$"], ["\\[", "\\]"]]
-    },
-    options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }
-  };
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+{% include "exercises/preview.html" %}
 {% endblock %}
 {% block content %}
 <div class="exercise-nav"><a href="{{ url_for('books.detail', book_id=exercise.chapter.book_id, _anchor='chapter-' ~ exercise.chapter.id) }}">← Back to chapter</a><div>{% if previous %}<a class="button secondary small" href="{{ url_for('exercises.detail', exercise_id=previous.id) }}">← {{ previous.identifier }}</a>{% endif %}{% if following %}<a class="button secondary small" href="{{ url_for('exercises.detail', exercise_id=following.id) }}">{{ following.identifier }} →</a>{% endif %}</div></div>

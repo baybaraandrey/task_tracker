@@ -1,23 +1,96 @@
 {% extends "base.html" %}
 {% block title %}Solved History · Exercise Tracker{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+{% include "exercises/preview.html" %}
+<script defer src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
+{% macro sortable(column) %}
+<th scope="col" {% if sort == column %}aria-sort="{{ 'ascending' if direction == 'asc' else 'descending' }}"{% endif %}>
+  <a href="{{ history_url(column=column) }}">{{ column|title }}<span aria-hidden="true">{{ ('↑' if direction == 'asc' else '↓') if sort == column else '↕' }}</span></a>
+</th>
+{% endmacro %}
 {% block content %}
-<div class="page-heading">
+<div class="page-heading history-heading">
   <div><p class="eyebrow">Completed work</p><h1>Solved History</h1></div>
-  <span class="history-count">{{ exercises|length }} solved exercise{{ '' if exercises|length == 1 else 's' }}</span>
+  <span class="history-count">{% if filtered %}<strong>{{ count }} matching</strong> · {% endif %}{{ total }} solved exercise{{ '' if total == 1 else 's' }}</span>
 </div>
+{% if total or filtered %}
+<form class="history-filters" action="{{ url_for('history.index') }}" method="get">
+  <label>Subject
+    <select name="subject_id">
+      <option value="">All</option>
+      {% for id, name in subjects %}<option value="{{ id }}" {% if id == filters.subject_id %}selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Book
+    <select name="book_id">
+      <option value="">All</option>
+      {% for row in books %}<option value="{{ row.book_id }}" data-subject="{{ row.subject_id }}" {% if row.book_id == filters.book_id %}selected{% endif %}>{{ book_label(row) }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Chapter
+    <select name="chapter_id">
+      <option value="">All</option>
+      {% for row in chapters %}<option value="{{ row.chapter_id }}" data-book="{{ row.book_id }}" data-subject="{{ row.subject_id }}" {% if row.chapter_id == filters.chapter_id %}selected{% endif %}>Chapter {{ row.number }}{% if row.title %} — {{ row.title }}{% endif %}{% if not filters.book_id %} · {{ book_label(row) }}{% endif %}</option>{% endfor %}
+    </select>
+  </label>
+  <input type="hidden" name="page" value="1">
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <input type="hidden" name="direction" value="{{ direction }}">
+  <noscript><button class="button">Apply</button></noscript>
+  <a href="{{ url_for('history.index', sort=sort, direction=direction) }}">Clear filters</a>
+</form>
+{% endif %}
 {% if exercises %}
-<div class="table-wrap"><table><thead><tr><th>Solved</th><th>Exercise</th><th>Subject</th><th>Book</th><th>Chapter</th><th class="actions">Action</th></tr></thead><tbody>
-{% for exercise in exercises %}
-<tr>
-  <td><time datetime="{{ (exercise.solved_at or exercise.updated_at).isoformat() }}">{{ (exercise.solved_at or exercise.updated_at).strftime('%Y-%m-%d %H:%M') }}</time></td>
-  <td><strong>{{ exercise.identifier }}</strong></td>
-  <td>{{ exercise.chapter.book.subject.name }}</td>
-  <td>{{ exercise.chapter.book.display_title }}</td>
-  <td>{{ exercise.chapter.display_name }}</td>
-  <td class="actions"><a href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}">Open</a></td>
-</tr>
-{% endfor %}
-</tbody></table></div>
+<div class="table-wrap history-table">
+<table aria-label="Solved exercises">
+  <thead><tr>
+    {{ sortable('solved') }}
+    <th scope="col">Exercise</th>
+    {{ sortable('subject') }}{{ sortable('book') }}{{ sortable('chapter') }}
+    <th scope="col" class="actions">Action</th>
+  </tr></thead>
+  <tbody>
+  {% for exercise in exercises %}
+    <tr class="history-summary" data-id="{{ exercise.id }}">
+      <td>{% if exercise.solved_at %}<time datetime="{{ exercise.solved_at.isoformat() }}">{{ exercise.solved_at.strftime('%Y-%m-%d %H:%M') }}</time>{% else %}Undated{% endif %}</td>
+      <td>
+        <button type="button" class="history-toggle" aria-expanded="false" aria-controls="review-{{ exercise.id }}"
+                aria-label="Review exercise {{ exercise.identifier }} in {{ exercise.book }}, chapter {{ exercise.number }}"
+                data-url="{{ url_for('history.review', exercise_id=exercise.id) }}">
+          <span aria-hidden="true"></span><strong>{{ exercise.identifier }}</strong>
+        </button>
+      </td>
+      <td>{{ exercise.subject }}</td>
+      <td>{{ exercise.book }}</td>
+      <td>Chapter {{ exercise.number }}{% if exercise.title %} — {{ exercise.title }}{% endif %}</td>
+      <td class="actions"><a href="{{ url_for('exercises.detail', exercise_id=exercise.id) }}">Open</a></td>
+    </tr>
+    <tr class="history-detail" id="review-{{ exercise.id }}" hidden>
+      <td colspan="6"><div class="history-content"></div></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<nav class="history-pages" aria-label="Solved history pages">
+  {% if page > 1 %}<a rel="prev" href="{{ history_url(page-1) }}">Previous</a>{% else %}<span aria-disabled="true">Previous</span>{% endif %}
+  <span>Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a rel="next" href="{{ history_url(page+1) }}">Next</a>{% else %}<span aria-disabled="true">Next</span>{% endif %}
+</nav>
+<dialog id="history-viewer" aria-labelledby="photo-name">
+  <div class="viewer-tools">
+    <strong id="photo-name"></strong>
+    <button type="button" class="link" data-zoom="out" aria-label="Zoom out">−</button>
+    <button type="button" class="link" data-zoom="fit">Fit</button>
+    <button type="button" class="link" data-zoom="in" aria-label="Zoom in">+</button>
+    <button type="button" class="link" data-close autofocus>Close</button>
+  </div>
+  <div class="viewer-scroll" tabindex="0"><img alt=""></div>
+</dialog>
+{% elif filtered %}
+<div class="empty"><h2>No matching exercises</h2><p>Clear filters to see your full solved history.</p></div>
 {% else %}
 <div class="empty"><h2>No solved exercises yet</h2><p>Exercises appear here when they are marked solved.</p><a class="button" href="{{ url_for('dashboard.index') }}">Open dashboard</a></div>
 {% endif %}

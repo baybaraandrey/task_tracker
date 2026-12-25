@@ -4,7 +4,9 @@ A compact local Flask application for tracking textbook exercise identifiers, so
 
 The **Random Exercise** page can draw up to 100 unused exercises from a subject, book, one chapter, or a selected group of chapters. Draw history persists in SQLite, preventing repeats across browser and server restarts until history is reset for the selected scope. Solved-state filtering is independent of random history.
 
-The **History** page lists all currently solved exercises with the most recently solved first. Marking an exercise unsolved removes it from this view; solving it again records a new completion time.
+The **History** page lists solved exercises in pages of 25, newest first. Filter by subject, book or chapter and select a column heading to sort. Click a row or press Enter or Space on its arrow to review saved images and notes. Click an image to zoom and press Escape to return. **Open** takes you to the editor. Marking an exercise unsolved removes it from history. Solving it again records a new completion time.
+
+History examples with sample data show the [collapsed list](AI/screenshots/history/collapsed.png), [expanded review](AI/screenshots/history/expanded.png) and [mobile view](AI/screenshots/history/mobile.png).
 
 ## Requirements
 
@@ -71,6 +73,8 @@ Run the test suite:
 ```bash
 pytest
 ```
+
+The optional History browser test uses a temporary SQLite database, the Python `playwright` package and a local `chromium` executable. Run it with `BROWSER_TESTS=1 pytest -q tests/test_history_browser.py`. Set `BROWSER_OUTPUT` to a directory to keep the screenshots.
 
 SQLite is used for simple local operation. SQLAlchemy relationships and foreign-key constraints keep the model portable and make adding other engineering subjects require no code changes.
 
